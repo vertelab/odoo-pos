@@ -141,3 +141,42 @@ class PosTablePaymentControlCode(models.Model):
             'amount_captured': self.amount_captured,
             'payment_method': self.payment_method,
         }
+
+
+class PosReportZ(models.Model):
+    """Fill the tip figure in the Z-dagrapport.
+
+    ``pos_cashregister_se`` computes the Z-report and leaves ``tip_total`` at
+    zero because it does not know about table payments. The tip lives on
+    ``pos.table.payment``, so the bridge is the module that can fill it.
+
+    The Z template already carries a "Dricks" row that reads ``tip_total``
+    (``pos_cashregister_se/report/report_dagrapporter.xml``), so the figure
+    appears as its own line without a new line type — a tip is neither a
+    payment method, a VAT rate nor a product group, and inventing a line
+    type that no template renders would be dead weight.
+    """
+
+    _inherit = 'pos.report.z'
+
+    @api.model
+    def _collect_figures(self, session, unit, sales_date):
+        """Add the tip total to the Z-report figures."""
+        data = super()._collect_figures(session, unit, sales_date)
+        data['tip_total'] = self._table_payment_tip_total(session)
+        return data
+
+    @api.model
+    def _table_payment_tip_total(self, session):
+        """Sum the tips registered in this session.
+
+        Only a payment that reached the journal memory counts. A tip on a
+        payment still waiting for its control code is not yet a registered
+        sale; reporting it would put an amount in the register that the
+        journal memory does not hold (SKVFS 2021:17 ch. 4 § 9).
+        """
+        payments = self.env['pos.table.payment'].search([
+            ('order_id.session_id', '=', session.id),
+            ('state', '=', 'registered'),
+        ])
+        return sum(payments.mapped('amount_tip'))

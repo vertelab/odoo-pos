@@ -8,12 +8,19 @@
 
 ```bash
 checkmodule -d tp_res \
-    -m pos_table_payment,pos_table_payment_cashregister \
-    -D -t --test-tags /pos_table_payment,/pos_table_payment_cashregister \
+    -m pos_table_payment,pos_table_payment_cashregister,pos_cashregister_se \
+    -D -t --test-tags /pos_table_payment,/pos_table_payment_cashregister,/pos_cashregister_se \
     -l test
 ```
 
-Returkod `0`. Odoo:s egen sammanfattning: `0 failed, 0 error(s) of 51 tests`.
+Returkod `0`. Odoo:s egen sammanfattning: `0 failed, 0 error(s) of 158 tests`
+(54 i de två table payment-modulerna, resten i `pos_cashregister_se`).
+
+> **Kompletterat 2026-12-08 (task 5.5).** Sviten var 51 tester när
+> ändringen skrevs. Task 5.5 lade till `test_tip_in_z_report.py` (3 tester),
+> och `pos_cashregister_se` togs med i körningen för att bevisa att
+> bryggans override av `_collect_figures` inte bryter kassaregistrets egna
+> Z- och X-tester.
 
 ---
 
@@ -27,7 +34,10 @@ Returkod `0`. Odoo:s egen sammanfattning: `0 failed, 0 error(s) of 51 tests`.
 | `pos_table_payment/tests/test_receipt.py` | `TestTablePaymentReceipt` | 8 | Godkänd |
 | `pos_table_payment_cashregister/tests/test_control_code.py` | `TestControlCode` | 10 | Godkänd |
 | `pos_table_payment_cashregister/tests/test_offline_and_interruption.py` | `TestOfflineAndInterruption` | 8 | Godkänd |
-| **Summa** | | **51** | **51 godkända, 0 underkända** |
+| `pos_table_payment_cashregister/tests/test_tip_in_z_report.py` | `TestTipInZReport` | 3 | Godkänd |
+| **Summa (table payment)** | | **54** | **54 godkända, 0 underkända** |
+| `pos_cashregister_se/tests/` (regression) | 7 klasser | 104 | Godkänd |
+| **Summa (hela körningen)** | | **158** | **158 godkända, 0 underkända** |
 
 ---
 
@@ -103,6 +113,12 @@ Varje rad kördes i denna svit och passerade.
 - `TestOfflineAndInterruption.test_repeated_attempts_keep_payment_pending` — Godkänd
 - `TestOfflineAndInterruption.test_retry_counter_increments` — Godkänd
 - `TestOfflineAndInterruption.test_warning_flag_before_card_read` — Godkänd
+
+### `pos_table_payment_cashregister/tests/test_tip_in_z_report.py`
+
+- `TestTipInZReport.test_pending_tip_is_not_in_the_z_report` — Godkänd
+- `TestTipInZReport.test_tip_does_not_move_vat_fields` — Godkänd
+- `TestTipInZReport.test_tip_is_its_own_row_in_z_report` — Godkänd
 
 ---
 
