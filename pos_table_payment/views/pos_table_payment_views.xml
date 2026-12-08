@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Table payments
+         ================================================================ -->
+    <record id="view_pos_table_payment_list" model="ir.ui.view">
+        <field name="name">pos.table.payment.list</field>
+        <field name="model">pos.table.payment</field>
+        <field name="arch" type="xml">
+            <list string="Table Payments"
+                  decoration-warning="state == 'pending_registration'"
+                  decoration-success="state == 'registered'"
+                  decoration-muted="state == 'failed'">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="device_id"/>
+                <field name="state"/>
+                <field name="amount_bill" sum="Total"/>
+                <field name="amount_tip" sum="Tips"/>
+                <field name="amount_captured" sum="Captured"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="stripe_payment_intent_id" optional="show"/>
+                <field name="control_code" optional="hide"/>
+                <field name="retry_count" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_table_payment_form" model="ir.ui.view">
+        <field name="name">pos.table.payment.form</field>
+        <field name="model">pos.table.payment</field>
+        <field name="arch" type="xml">
+            <form string="Table Payment">
+                <header>
+                    <button name="action_retry_registration" type="object"
+                            string="Retry Registration"
+                            invisible="state != 'pending_registration'"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Payment">
+                            <field name="order_id"/>
+                            <field name="device_id"/>
+                            <field name="registration_unit_id"/>
+                            <field name="payment_method"/>
+                            <field name="state"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount_bill"/>
+                            <field name="amount_tip"/>
+                            <field name="amount_captured"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Stripe">
+                            <field name="stripe_payment_intent_id"/>
+                        </group>
+                        <group string="Registration">
+                            <field name="control_code"/>
+                            <field name="pending_since"
+                                   invisible="state != 'pending_registration'"/>
+                            <field name="retry_count"
+                                   invisible="state != 'pending_registration'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pos_table_payment_search" model="ir.ui.view">
+        <field name="name">pos.table.payment.search</field>
+        <field name="model">pos.table.payment</field>
+        <field name="arch" type="xml">
+            <search string="Table Payments">
+                <field name="order_id"/>
+                <field name="stripe_payment_intent_id"/>
+                <field name="control_code"/>
+                <filter name="pending" string="Pending Registration"
+                        domain="[('state','=','pending_registration')]"/>
+                <filter name="registered" string="Registered"
+                        domain="[('state','=','registered')]"/>
+                <filter name="failed" string="Failed"
+                        domain="[('state','=','failed')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="State"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_device" string="Device"
+                            context="{'group_by': 'device_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_table_payment" model="ir.actions.act_window">
+        <field name="name">Table Payments</field>
+        <field name="res_model">pos.table.payment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================================================================
+         Manual queue (D6) — orders that never received a control code
+         ================================================================ -->
+    <record id="view_pos_order_manual_queue_list" model="ir.ui.view">
+        <field name="name">pos.order.manual.queue.list</field>
+        <field name="model">pos.order</field>
+        <field name="arch" type="xml">
+            <list string="Manual Queue" create="false" edit="false">
+                <field name="name"/>
+                <field name="date_order"/>
+                <field name="table_payment_pending_since"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pos_order_manual_queue" model="ir.actions.act_window">
+        <field name="name">Manual Queue</field>
+        <field name="res_model">pos.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('table_payment_state','=','pending_registration')]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+</odoo>

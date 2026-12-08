@@ -1,0 +1,723 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_table_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260701\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 09:17+0000\n"
+"PO-Revision-Date: 2026-12-08 09:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid "A PaymentIntent is created once per payment."
+msgstr "En PaymentIntent skapas en gång per betalning."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid "A card can only be read on a draft payment."
+msgstr "Ett kort kan bara läsas på ett betalningsutkast."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_tip_line__product_id
+msgid ""
+"A dedicated VAT-free product with its own income account, so that tips can "
+"be reconciled apart from sales."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_registration_device__name
+msgid "A name a human can recognise: 'Waiter 1 phone', 'Front desk'."
+msgstr "Ett namn en människa känner igen: 'Servitris 1 telefon', 'Reception'."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid ""
+"A payment cannot be registered without a control code (SKVFS 2021:17 ch. 4 §"
+" 9)."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_registration_device__device_type
+msgid ""
+"A terminal sends payment attempts to a registration unit. A registration "
+"unit is the cash register itself."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid "A tip cannot be negative."
+msgstr "Dricks kan inte vara negativt."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Amounts"
+msgstr "Belopp"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Archived"
+msgstr "Arkiverad"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__stripe_capture_method__automatic
+msgid "Automatic"
+msgstr "Automatisk"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__amount_bill
+msgid "Bill Amount"
+msgstr "Notans belopp"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__amount_captured
+msgid "Bill plus tip — the amount actually captured."
+msgstr "Nota plus dricks — beloppet som faktiskt dragits."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__stripe_capture_method
+msgid "Capture Method"
+msgstr "Dragningsmetod"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__captured
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_list
+msgid "Captured"
+msgstr "Dragen"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__amount_captured
+msgid "Captured Amount"
+msgstr "Draget belopp"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__card_read
+msgid "Card Read"
+msgstr "Kort läst"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__amount_tip
+msgid "Chosen after the card is read. VAT-free, booked on its own line."
+msgstr "Väljs efter att kortet lästs. Momsfri, bokförs på egen rad."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__control_code
+msgid ""
+"Code returned by the control unit or control system. Required before the "
+"payment may be registered (SKVFS 2021:17 ch. 4 § 9)."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_config__table_payment_brand_color
+msgid "Colour of the Tap to Pay screen. Hex, e.g. #1a1a1a."
+msgstr "Färg på Tap to Pay-skärmen. Hex, t.ex. #1a1a1a."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__company_id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__company_id
+msgid "Company"
+msgstr "Företag"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_form
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__control_code
+msgid "Control Code"
+msgstr "Kontrollkod"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__create_uid
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__create_uid
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__create_date
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__create_date
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__create_date
+msgid "Created on"
+msgstr "Skapad"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__currency_id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_tip_line__preset__custom
+msgid "Custom Amount"
+msgstr "Eget belopp"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__device_id
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_form
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Device"
+msgstr "Enhet"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__device_type
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Device Type"
+msgstr "Enhetstyp"
+
+#. module: pos_table_payment
+#: model:ir.actions.act_window,name:pos_table_payment.action_pos_registration_device
+#: model:ir.ui.menu,name:pos_table_payment.menu_pos_registration_device
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_list
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Devices"
+msgstr "Enheter"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__display_name
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__display_name
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__failed
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Failed"
+msgstr "Misslyckad"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Group By"
+msgstr "Gruppera efter"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__hardware_id
+msgid "Hardware ID"
+msgstr "Hårdvaru-id"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__payment_method__cash
+msgid "Kontant"
+msgstr "Kontant"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__write_uid
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__write_uid
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__write_date
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__write_date
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_config__table_payment_enabled
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.pos_config_view_form_table_payment
+msgid ""
+"Let waiters take payment at the table with their own phone. The phone is a "
+"terminal, never a cash register."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_payment__stripe_payment_intent_id
+msgid ""
+"Links this payment to the card transaction in the Stripe dashboard. Without "
+"it, a control finds two amounts and no explanation."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__stripe_capture_method__manual
+msgid "Manual"
+msgstr "Manuell"
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_order.py:0
+#: model:ir.actions.act_window,name:pos_table_payment.action_pos_order_manual_queue
+#: model:ir.ui.menu,name:pos_table_payment.menu_pos_order_manual_queue
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_order_manual_queue_list
+msgid "Manual Queue"
+msgstr "Manuell kö"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__stripe_capture_method
+msgid ""
+"Manual capture lets the guest choose a tip after the card is read, before "
+"the money is taken (design D5)."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid "No PaymentIntent to link."
+msgstr "Det finns ingen PaymentIntent att koppla."
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_order__table_payment_state__none
+msgid "No Table Payment"
+msgstr "Ingen bordsbetalning"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_tip_line__preset__none
+msgid "No Tip"
+msgstr "Ingen dricks"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__retry_count
+msgid "Number of attempts to fetch the control code."
+msgstr "Antal försök att hämta kontrollkoden."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid "Only a captured payment can be registered."
+msgstr "Bara en dragen betalning kan registreras."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid "Only a payment that has not been captured can be captured."
+msgstr "Bara en betalning som inte dragits kan dras."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid "Order"
+msgstr "Order"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__payment_method__other
+msgid "Other"
+msgstr "Övrigt"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__config_id
+msgid "POS Configuration"
+msgstr "POS-konfiguration"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__order_id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__order_id
+msgid "POS Order"
+msgstr "POS-order"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__payment_id
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Payment"
+msgstr "Betalning"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__payment_method
+msgid "Payment Method"
+msgstr "Betalningsmedel"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_order__table_payment_state__pending_registration
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__pending_registration
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Pending Registration"
+msgstr "Väntar på registrering"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_order__table_payment_state
+msgid ""
+"Pending Registration means the guest has paid but the sale is not yet in the"
+" cash register."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_order__table_payment_pending_since
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__pending_since
+msgid "Pending Since"
+msgstr "Väntat sedan"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__percentage
+msgid "Percentage"
+msgstr "Procent"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Kassakonfigurering"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassaorder"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr "Kassa-betalningar"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Kassasession"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__stripe_payment_intent_id
+msgid ""
+"Reconciliation against the Stripe dashboard. A payment without this id "
+"cannot be matched to a card transaction."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__name
+msgid "Reference"
+msgstr "Referens"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_order__table_payment_state__registered
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__state__registered
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Registered"
+msgstr "Registrerad"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Registration"
+msgstr "Registrering"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_registration_device__unit_id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__registration_unit_id
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_registration_device__device_type__registration_unit
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Registration Unit"
+msgstr "Registreringsenhet"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Registration Units"
+msgstr "Registreringsenheter"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__retry_count
+msgid "Retry Count"
+msgstr "Antal försök"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Retry Registration"
+msgstr "Försök registrera igen"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_tip_line__percentage
+msgid "Set for the 10/15/20 presets; 0 for a custom amount."
+msgstr "Satt för 10/15/20-förvalen; 0 för eget belopp."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__stripe_connection_token
+msgid ""
+"Short-lived token handed to the client. The client never sees the secret "
+"key."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_registration_device__hardware_id
+msgid ""
+"Stable identifier of the physical device, as reported by the client. Two "
+"devices may never share one."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__state
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "State"
+msgstr "Status"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__payment_method
+msgid "Stated on the receipt per 7 kap. 1 § SKVFS 2021:17."
+msgstr "Anges på kvittot enligt 7 kap. 1 § SKVFS 2021:17."
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Stripe"
+msgstr "Stripe"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__stripe_connection_token
+msgid "Stripe Connection Token"
+msgstr "Stripes anslutningstoken"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_payment__stripe_payment_intent_id
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__stripe_payment_intent_id
+msgid "Stripe PaymentIntent"
+msgstr "Stripe PaymentIntent"
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid "Stripe did not return a PaymentIntent id."
+msgstr "Stripe returnerade inget PaymentIntent-id."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid ""
+"Stripe did not return a connection token. The client cannot connect to a "
+"reader without one."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_config__table_payment_enabled
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_payment__table_payment_id
+#: model:ir.ui.menu,name:pos_table_payment.menu_table_payment_root
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.pos_config_view_form_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_form
+msgid "Table Payment"
+msgstr "Bordsbetalning"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_table_payment
+msgid "Table Payment Attempt"
+msgstr "Betalningsförsök vid bord"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_registration_device
+msgid "Table Payment Device"
+msgstr "Bordsbetalningsenhet"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_order__table_payment_state
+msgid "Table Payment State"
+msgstr "Bordsbetalningsstatus"
+
+#. module: pos_table_payment
+#: model:ir.model,name:pos_table_payment.model_pos_tip_line
+msgid "Table Payment Tip Line"
+msgstr "Dricksrad vid bordsbetalning"
+
+#. module: pos_table_payment
+#: model:ir.actions.act_window,name:pos_table_payment.action_pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_order__table_payment_ids
+#: model:ir.ui.menu,name:pos_table_payment.menu_pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_list
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_search
+msgid "Table Payments"
+msgstr "Bordsbetalningar"
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid ""
+"Table payment is implemented for SEK only. The order is in %(currency)s."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_table_payment__payment_method__tap_to_pay
+msgid "Tap to Pay"
+msgstr "Tap to Pay"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_config__table_payment_brand_color
+msgid "Tap to Pay Brand Colour"
+msgstr "Tap to Pay-varumärkesfärg"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.pos_config_view_form_table_payment
+msgid "Tap to Pay Colour"
+msgstr "Tap to Pay-färg"
+
+#. module: pos_table_payment
+#: model:ir.model.fields.selection,name:pos_table_payment.selection__pos_registration_device__device_type__terminal
+msgid "Terminal"
+msgstr "Terminal"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_search
+msgid "Terminals"
+msgstr "Terminaler"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_registration_device__config_id
+msgid "The POS configuration this device is used in."
+msgstr "Den POS-konfiguration enheten används i."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__amount_bill
+msgid "The amount before any tip."
+msgstr "Beloppet före eventuellt dricks."
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__registration_unit_id
+msgid ""
+"The cash register the payment is registered against. Taken from the device, "
+"so a terminal always reports to its unit."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_registration_device__unit_id
+msgid ""
+"The cash register this device reports to. Required for a terminal; a "
+"registration unit is its own unit."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid ""
+"The control code cannot be set manually. It is returned by the control unit "
+"or control system (SKVFS 2021:17 ch. 4 § 9)."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment.py:0
+msgid "The control code is already set on %(name)s and cannot be replaced."
+msgstr "Kontrollkoden är redan satt på %(name)s och kan inte ersättas."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_order.py:0
+msgid ""
+"The control code is set on the payment by the control unit driver, not "
+"through the order."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_session.py:0
+msgid ""
+"The device %(name)s is not linked to a registration unit. Link it before "
+"opening a session."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_registration_device.py:0
+msgid ""
+"The hardware id %(hw)s is already used by %(other)s. Two devices cannot "
+"share one."
+msgstr ""
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_registration_device.py:0
+msgid ""
+"The terminal %(name)s is not linked to a registration unit. A terminal must "
+"report to a cash register."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__device_id
+msgid "The terminal that took the payment."
+msgstr "Terminalen som tog betalningen."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_tip_line.py:0
+msgid ""
+"The tip product %(product)s carries VAT. A tip is not consideration for a "
+"good or a service and must be VAT-free."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_tip_line__preset
+msgid "The tip was chosen after the card was read, before capture."
+msgstr "Dricksen valdes efter att kortet lästs, före dragning."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_table_payment_stripe.py:0
+msgid "There is no PaymentIntent to capture. Create one first."
+msgstr "Det finns ingen PaymentIntent att dra. Skapa en först."
+
+#. module: pos_table_payment
+#. odoo-python
+#: code:addons/pos_table_payment/models/pos_session.py:0
+msgid ""
+"This device is not registered. A terminal must be linked to a registration "
+"unit before it can take payment."
+msgstr ""
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_table_payment__amount_tip
+msgid "Tip"
+msgstr "Dricks"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__amount
+msgid "Tip Amount"
+msgstr "Dricksbelopp"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__preset
+msgid "Tip Preset"
+msgstr "Dricksförval"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,field_description:pos_table_payment.field_pos_tip_line__product_id
+msgid "Tip Product"
+msgstr "Dricksartikel"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_list
+msgid "Tips"
+msgstr "Dricks"
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_order_manual_queue_list
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_table_payment_list
+msgid "Total"
+msgstr "Total"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_order__table_payment_pending_since
+msgid "Used to list orders that have waited too long for a control code."
+msgstr "Används för att lista ordrar som väntat för länge på en kontrollkod."
+
+#. module: pos_table_payment
+#: model_terms:ir.ui.view,arch_db:pos_table_payment.view_pos_registration_device_form
+msgid "Waiter 1 phone"
+msgstr "Servitris 1 telefon"
+
+#. module: pos_table_payment
+#: model:ir.model.fields,help:pos_table_payment.field_pos_table_payment__pending_since
+msgid "When the payment entered payment_pending_registration."
+msgstr "När betalningen gick in i payment_pending_registration."

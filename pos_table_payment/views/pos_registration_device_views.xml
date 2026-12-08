@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Registration devices
+         ================================================================ -->
+    <record id="view_pos_registration_device_list" model="ir.ui.view">
+        <field name="name">pos.registration.device.list</field>
+        <field name="model">pos.registration.device</field>
+        <field name="arch" type="xml">
+            <list string="Devices">
+                <field name="name"/>
+                <field name="device_type"/>
+                <field name="unit_id"/>
+                <field name="hardware_id"/>
+                <field name="config_id"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_registration_device_form" model="ir.ui.view">
+        <field name="name">pos.registration.device.form</field>
+        <field name="model">pos.registration.device</field>
+        <field name="arch" type="xml">
+            <form string="Device">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Waiter 1 phone"/></h1>
+                    </div>
+                    <group>
+                        <group string="Device">
+                            <field name="device_type"/>
+                            <field name="unit_id"
+                                   required="device_type == 'terminal'"/>
+                            <field name="hardware_id"/>
+                        </group>
+                        <group string="Configuration">
+                            <field name="config_id"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pos_registration_device_search" model="ir.ui.view">
+        <field name="name">pos.registration.device.search</field>
+        <field name="model">pos.registration.device</field>
+        <field name="arch" type="xml">
+            <search string="Devices">
+                <field name="name"/>
+                <field name="hardware_id"/>
+                <filter name="terminals" string="Terminals"
+                        domain="[('device_type','=','terminal')]"/>
+                <filter name="units" string="Registration Units"
+                        domain="[('device_type','=','registration_unit')]"/>
+                <filter name="inactive" string="Archived"
+                        domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_type" string="Device Type"
+                            context="{'group_by': 'device_type'}"/>
+                    <filter name="group_unit" string="Registration Unit"
+                            context="{'group_by': 'unit_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_registration_device" model="ir.actions.act_window">
+        <field name="name">Devices</field>
+        <field name="res_model">pos.registration.device</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

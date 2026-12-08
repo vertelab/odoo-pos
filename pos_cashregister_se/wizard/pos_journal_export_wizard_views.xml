@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_journal_export_wizard_form" model="ir.ui.view">
+        <field name="name">pos.journal.export.wizard.form</field>
+        <field name="model">pos.journal.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Journal Memory">
+                <p class="text-muted">
+                    The export follows SKVFS 2021:16 and is validated against
+                    Skatteverket's schema before the file is created. A file
+                    that does not validate is never delivered.
+                </p>
+                <group>
+                    <field name="unit_ids" widget="many2many_tags"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_export" type="object"
+                            string="Exportera" class="btn-primary"/>
+                    <button special="cancel" string="Avbryt" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pos_journal_export_wizard" model="ir.actions.act_window">
+        <field name="name">Exportera journalminne</field>
+        <field name="res_model">pos.journal.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pos_config_view_form_table_payment" model="ir.ui.view">
+        <field name="name">pos.config.form.table.payment</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='other_devices']" position="after">
+                <setting id="table_payment_settings"
+                         string="Table Payment"
+                         help="Let waiters take payment at the table with their own phone. The phone is a terminal, never a cash register.">
+                    <field name="table_payment_enabled"/>
+                    <div class="content-group mt16" invisible="not table_payment_enabled">
+                        <div class="row">
+                            <label for="table_payment_brand_color"
+                                   string="Tap to Pay Colour"
+                                   class="col-lg-4 o_light_label"/>
+                            <field name="table_payment_brand_color"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

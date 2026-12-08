@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_registration_device_user,pos.registration.device.user,model_pos_registration_device,base.group_user,1,0,0,0
+access_pos_registration_device_manager,pos.registration.device.manager,model_pos_registration_device,point_of_sale.group_pos_manager,1,1,1,0
+access_pos_table_payment_user,pos.table.payment.user,model_pos_table_payment,base.group_user,1,0,0,0
+access_pos_table_payment_manager,pos.table.payment.manager,model_pos_table_payment,point_of_sale.group_pos_manager,1,1,1,0
+access_pos_tip_line_user,pos.tip.line.user,model_pos_tip_line,base.group_user,1,0,0,0
+access_pos_tip_line_manager,pos.tip.line.manager,model_pos_tip_line,point_of_sale.group_pos_manager,1,1,1,0

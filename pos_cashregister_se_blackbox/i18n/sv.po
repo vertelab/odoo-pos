@@ -1,0 +1,48 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_cashregister_se_blackbox
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260701\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 17:30+0000\n"
+"PO-Revision-Date: 2026-12-07 17:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_cashregister_se_blackbox
+#: model:ir.model,name:pos_cashregister_se_blackbox.model_pos_receipt
+msgid "Cash receipt (SKVFS 2021:17 ch. 7 § 1)"
+msgstr "Kassakvitto (SKVFS 2021:17 7 kap. 1 §)"
+
+#. module: pos_cashregister_se_blackbox
+#: model:ir.model,name:pos_cashregister_se_blackbox.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Kassasession"
+
+#. module: pos_cashregister_se_blackbox
+#. odoo-python
+#: code:addons/pos_cashregister_se_blackbox/models/pos_receipt_blackbox.py:0
+msgid "The control unit did not respond. The receipt is not produced."
+msgstr "Kontrollenheten svarade inte. Kvittot framställs inte."
+
+#. module: pos_cashregister_se_blackbox
+#. odoo-python
+#: code:addons/pos_cashregister_se_blackbox/models/pos_receipt_blackbox.py:0
+msgid ""
+"The control unit serial number is missing. The receipt cannot be signed "
+"(SKVFS 2021:17 ch. 7 § 1)."
+msgstr ""
+
+#. module: pos_cashregister_se_blackbox
+#. odoo-python
+#: code:addons/pos_cashregister_se_blackbox/models/pos_receipt_blackbox.py:0
+msgid ""
+"The register '%(config)s' has no control unit. A session cannot be opened "
+"without a control unit or a control system (SKVFS 2021:17 ch. 4 § 9)."
+msgstr ""

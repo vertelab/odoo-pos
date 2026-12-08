@@ -6,8 +6,6 @@ Point of Sale-tillägg för Odoo 18, utvecklade av Vertel Sverige AB.
 
 | Modul | Syfte | Status |
 |---|---|---|
-| `pos_kassaregister_se` | Svenskt kassaregister enligt SKVFS 2021:17 | Under deklarationsberedning |
-| `pos_kassaregister_se_blackbox` | Kontrollenhetsbrygga (drivrutin) | Abstraktion klar, hårdvara ej vald |
 | `pos_cash_ticket` | Kontantkvitto | — |
 | `pos_fcu` | — | — |
 | `pos_known_partner` | Känd kund i kassan | — |
@@ -15,7 +13,6 @@ Point of Sale-tillägg för Odoo 18, utvecklade av Vertel Sverige AB.
 | `pos_session_memcached` | Sessionscache | — |
 | `pos_available_in_pos_variant` | Variantval i kassan | — |
 
-## pos_kassaregister_se — kassaregister
 
 Implementerar de reglerade funktionerna i SKVFS 2021:17 och
 standardexport enligt SKVFS 2021:16.
@@ -45,7 +42,6 @@ standardexport enligt SKVFS 2021:16.
 
 ```bash
 sudo -u odoo /usr/bin/odoo --config /etc/odoo/odoo.conf -d <db> \
-    -u pos_kassaregister_se --test-enable --stop-after-init --no-http \
     --logfile=/tmp/test.log
 ```
 
