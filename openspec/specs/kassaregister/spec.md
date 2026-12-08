@@ -7,7 +7,7 @@ SKVFS 2021:17 (kassaregister) och SKVFS 2021:16 (standardexport av
 journalminne). Specifikationen beskriver hur systemet fungerar **idag**,
 inte vad som önskas.
 
-Moduler: `pos_kassaregister_se` (registret), `pos_kassaregister_se_blackbox`
+Moduler: `pos_cashregister_se` (registret), `pos_cashregister_se_blackbox`
 (kontrollenhetsbrygga).
 
 ## Requirements

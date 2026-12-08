@@ -50,8 +50,8 @@ Beslut 4 avgör vilken av två integrationsmodeller som gäller:
 - `specs/kassaregister` — nytt krav: gränssnitt för journalminneshändelser
 
 ### Berörda moduler
-- `pos_kassaregister_se` — ny `static/src/` med OWL-komponenter
-- `pos_kassaregister_se_blackbox` — drivrutin mot vald hårdvara
+- `pos_cashregister_se` — ny `static/src/` med OWL-komponenter
+- `pos_cashregister_se_blackbox` — drivrutin mot vald hårdvara
 
 ### Berörd dokumentation
 - `docs/tillverkardeklaration.md` — ny version kräver ny deklaration

@@ -91,7 +91,7 @@ det. Att bygga alla sex nu vore att bygga för en gissad terminal.
 3. Ska Odoo behålla journalminnet i modell B, eller spegla terminalens?
 4. Vilka händelser ska ha en knapp i gränssnittet, givet terminalens
    fysiska layout?
-5. Ska `pos_kassaregister_se_blackbox` slås ihop med drivrutinsmodulen när
+5. Ska `pos_cashregister_se_blackbox` slås ihop med drivrutinsmodulen när
    hårdvara är vald, eller förbli separat?
 
 ## Icke-beslut
