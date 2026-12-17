@@ -11,10 +11,40 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.3.0 | 2026-11-01 | Kvittoutskrift (fält a–m), kopia-spärr, spärrar mot otillåtna funktioner | Ja | — |
 | 18.0.1.4.0 | 2026-11-02 | Journalminnets händelser: parkering, kassalåda, växelkassa, prisförfrågan, clear, klocka | Ja | — |
 | 18.0.1.5.0 | 2026-11-02 | XML-export enligt SKVFS 2021:16 med XSD-validering, exportwizard | Ja | *väntar* |
+| 18.0.1.6.1 | 2026-12-17 | Journalminnet kunde inte skrivas: två lagrade fält flushades med UPDATE mot en append-only-tabell | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.6.1 — 2026-12-17
+
+**Reglerad:** Nej — felrättning. Journalminnets innehåll, händelsetyper,
+hash-kedjan och kvittoutskriften är oförändrade.
+
+**Vad som ändrades.** Två fält på `pos.journal.entry` var lagrade
+(`store=True`): `currency_id` (related) och `display_name` (computed).
+Tabellen är append-only — `init()`/`hooks.py` återkallar UPDATE och DELETE
+från applikationsrollen (4 kap. 10 § SKVFS 2021:17). Odoo flushar lagrade
+fält med en UPDATE direkt efter `create()`, och databasen nekade:
+
+```
+permission denied for table pos_journal_entry
+```
+
+Följden: **ingen journalrad kunde skrivas och ingen kassasession kunde
+öppnas** — registret var i praktiken oanvändbart. Fälten är nu icke-lagrade
+(`store=False`) och läses on demand.
+
+**Varför det spelar roll.** Det var en självmotsägelse i konstruktionen:
+append-only-skyddet och de lagrade fälten kunde inte gälla samtidigt.
+Skyddet är kravet; fälten behöver inte lagras.
+
+**Verifiering.** Session kan öppnas och journalrad skrivs. Hela sviten
+(`test_kvittoutskrift`, `test_otillatna_funktioner`, `test_journal_entry`,
+`test_journalminne_handelser`, `test_dagrapporter`, `test_xml_export`,
+`test_registration_unit`, `blackbox`) ska köras om — se `testprotokoll.md`.
+
 
 ### 18.0.1.4.0 — 2026-11-02
 

@@ -139,7 +139,14 @@ class PosJournalEntry(models.Model):
     currency_id = fields.Many2one(
         comodel_name='res.currency',
         related='unit_id.company_id.currency_id',
-        store=True,
+        # NOT stored (2026-12-17, T/51581): the table is append-only — UPDATE
+        # is revoked from the application role by init()/hooks.py. A stored
+        # related/computed field is flushed by the ORM with an UPDATE right
+        # after create(), which the database refuses:
+        #   permission denied for table pos_journal_entry
+        # The journal memory could not be written at all and no POS session
+        # could be opened. Related/computed fields are read on demand instead.
+        store=False,
         readonly=True,
     )
     payload = fields.Json(
@@ -163,7 +170,9 @@ class PosJournalEntry(models.Model):
     )
     display_name = fields.Char(
         compute='_compute_display_name',
-        store=True,
+        # NOT stored — see currency_id above. A stored computed field is
+        # flushed with an UPDATE, which the append-only table refuses.
+        store=False,
     )
 
     _sql_constraints = [
