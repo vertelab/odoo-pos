@@ -12,10 +12,41 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.4.0 | 2026-11-02 | Journalminnets händelser: parkering, kassalåda, växelkassa, prisförfrågan, clear, klocka | Ja | — |
 | 18.0.1.5.0 | 2026-11-02 | XML-export enligt SKVFS 2021:16 med XSD-validering, exportwizard | Ja | *väntar* |
 | 18.0.1.6.1 | 2026-12-17 | Journalminnet kunde inte skrivas: två lagrade fält flushades med UPDATE mot en append-only-tabell | Nej | — |
+| 18.0.1.6.2 | 2026-12-17 | GreenGate-integrationens signaturfält nekades av write-spärren | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.6.2 — 2026-12-17
+
+**Reglerad:** Nej — felrättning. Spärren mot ändring av registrerad
+försäljning är oförändrad; tre tekniska integrationsfält vitlistas.
+
+**Vad som ändrades.** `write()` på `pos.order` blockerar alla fält utom en
+vitlista när ordern är `paid`/`done` (6 kap. 1 § SKVFS 2021:17).
+`pos_greengate_online` skriver `green_gate_signature`, `unit_id` och
+`greengate_receipt_id` på ordern **efter** att den blivit `paid`
+(`action_pos_order_paid` → `_greengate_register_receipt` →
+`_sync_order_fields`). Kassaregistret ligger före GreenGate i MRO:n, så
+spärren slog till:
+
+```
+A completed sale cannot be modified (6 kap. 1 § SKVFS 2021:17).
+Blocked fields: greengate_receipt_id
+```
+
+Följden: en GreenGate-kassa kunde inte slutföra en försäljning. Fälten är
+nu vitlistade.
+
+**Varför det spelar roll.** De tre fälten är tekniska integrationsfält, inte
+del av den registrerade försäljningsposten. Kassaregistrets egen kontrollkod
+lagras på `pos.receipt`, inte på ordern — spärrens syfte är att skydda
+belopp, rader och kvittonummer.
+
+**Verifiering.** En GreenGate-försäljning kan slutföras; `write()` på
+`amount_total` nekas fortfarande.
+
 
 ### 18.0.1.6.1 — 2026-12-17
 

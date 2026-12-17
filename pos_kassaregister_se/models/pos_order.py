@@ -123,6 +123,15 @@ class PosOrder(models.Model):
             'state', 'account_move', 'invoice_id',
             'message_main_attachment_id', 'access_token',
             'last_order_preparation_change', 'general_note',
+            # GreenGate-integrationens signaturfält (pos_greengate_online).
+            # De är tekniska integrationsfält, inte del av den registrerade
+            # försäljningsposten: kassaregistrets egen kontrollkod lagras på
+            # pos.receipt, inte här. GreenGate skriver dem EFTER att ordern
+            # blivit paid (action_pos_order_paid → _greengate_register_receipt
+            # → _sync_order_fields), och kassaregistrets spärr körs före
+            # GreenGate i MRO:n — utan vitlistning kunde en GreenGate-kassa
+            # aldrig slutföra en försäljning.
+            'green_gate_signature', 'unit_id', 'greengate_receipt_id',
         }
         if any(order.state in ('paid', 'done') for order in self):
             blocked = set(vals) - allowed
