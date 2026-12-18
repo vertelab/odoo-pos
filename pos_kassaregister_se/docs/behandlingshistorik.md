@@ -14,10 +14,30 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.6.1 | 2026-12-17 | Journalminnet kunde inte skrivas: två lagrade fält flushades med UPDATE mot en append-only-tabell | Nej | — |
 | 18.0.1.6.2 | 2026-12-17 | GreenGate-integrationens signaturfält nekades av write-spärren | Nej | — |
 | 18.0.1.7.0 | 2026-12-18 | Kvittots sidfot: modellbeteckning Odoo POS SE, programversion 18.0.1.6.0 (deklarerad) | Ja | *väntar* |
+| 18.0.1.8.0 | 2026-12-18 | Kvittots sidfot: en rad — Odoo POS SE (programversionsraden borttagen) | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.8.0 — 2026-12-18
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §).
+
+**Vad som ändrades.** Programversionsraden (`Programversion 18.0.1.6.0`)
+togs bort från kvittots sidfot. Sidfoten har nu **en rad**:
+modellbeteckningen `Odoo POS SE`.
+
+**Varför.** Modellbeteckningen är den uppgift som ska stå där (4 kap. 6 §).
+Programversionen hör inte till de obligatoriska uppgifterna a–m på ett
+kassakvitto — den ska kunna läsas i klartext genom en funktion i
+kassaregistret (4 kap. 4 §), vilket den gör: versionsnumret finns i
+XML-exporten (`VersionsnummerForKassaregistret`) och i modulens
+versionsinformation.
+
+**Verifiering.** Kvittot visar `Odoo POS SE` i sidfoten och inget
+programversionsnummer.
+
 
 ### 18.0.1.7.0 — 2026-12-18
 

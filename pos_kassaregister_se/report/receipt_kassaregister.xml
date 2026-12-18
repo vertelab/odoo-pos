@@ -185,12 +185,14 @@
 
                 <div style="border-top: 1px dashed #000; margin: 4px 0;"/>
 
-                <!-- Sidfot: programversion och modellbeteckning -->
+                <!-- Sidfot: modellbeteckning (4 kap. 6 § SKVFS 2021:17).
+                     EN rad — "Odoo POS SE". Programversionen står inte på
+                     kvittot (den hör inte till de obligatoriska uppgifterna
+                     a–m); den finns i XML-exporten (4 kap. 4 §). -->
                 <div style="text-align: center; font-size: 8px;">
                     <div>
                         <span t-field="o.unit_id.model_designation"/>
                     </div>
-                    <div>Programversion 18.0.1.6.0</div>
                     <div t-if="o.kind == 'copy'">Kopia av kvitto <span t-field="o.sequence"/></div>
                 </div>
             </div>
