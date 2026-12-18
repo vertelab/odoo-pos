@@ -13,10 +13,31 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.5.0 | 2026-11-02 | XML-export enligt SKVFS 2021:16 med XSD-validering, exportwizard | Ja | *väntar* |
 | 18.0.1.6.1 | 2026-12-17 | Journalminnet kunde inte skrivas: två lagrade fält flushades med UPDATE mot en append-only-tabell | Nej | — |
 | 18.0.1.6.2 | 2026-12-17 | GreenGate-integrationens signaturfält nekades av write-spärren | Nej | — |
+| 18.0.1.7.0 | 2026-12-18 | Kvittots sidfot: modellbeteckning Odoo POS SE, programversion 18.0.1.6.0 (deklarerad) | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.7.0 — 2026-12-18
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §).
+
+**Vad som ändrades.** Två uppgifter i kvittots sidfot:
+
+1. **Modellbeteckningen** ändrades från `ODOO18-SE` till **`Odoo POS SE`**.
+   Beteckningen måste innehålla "SE" (4 kap. 6 §) — det gör den.
+2. **Programversionen** ändrades från den hårdkodade `18.0.1.1.0` till
+   **`18.0.1.6.0`** — den version som är deklarerad till Skatteverket.
+
+**Varför det spelar roll.** Den hårdkodade strängen påstod en version som
+var fem släpp gammal, medan modulen var 18.0.1.6.2 och deklarationen gällde
+18.0.1.6.0. Ett versionsnummer ska vara en unik beteckning av programvarans
+version och ändras vid varje förändring (4 kap. 3 §). En kontrollant som
+jämför kvittot med deklarationen fick fel svar.
+
+**Verifiering.** Kvittot visar `Odoo POS SE` och `Programversion 18.0.1.6.0`.
+
 
 ### 18.0.1.6.2 — 2026-12-17
 

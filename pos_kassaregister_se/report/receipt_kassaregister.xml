@@ -190,7 +190,7 @@
                     <div>
                         <span t-field="o.unit_id.model_designation"/>
                     </div>
-                    <div>Programversion 18.0.1.1.0</div>
+                    <div>Programversion 18.0.1.6.0</div>
                     <div t-if="o.kind == 'copy'">Kopia av kvitto <span t-field="o.sequence"/></div>
                 </div>
             </div>

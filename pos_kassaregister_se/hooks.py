@@ -74,7 +74,7 @@ def post_init_hook(env):
         Unit.create({
             'config_id': config.id,
             'name': config.name,
-            'model_designation': 'ODOO18-SE',
+            'model_designation': 'Odoo POS SE',
             'serial_number': 'PENDING-%s' % config.id,
         })
         created += 1

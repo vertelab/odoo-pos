@@ -49,7 +49,7 @@ class PosRegistrationUnit(models.Model):
     model_designation = fields.Char(
         string='Model Designation',
         required=True,
-        default='ODOO18-SE',
+        default='Odoo POS SE',
         help="Model designation of the cash register. Must contain 'SE' "
              "(4 kap. 6 § SKVFS 2021:17).",
     )
