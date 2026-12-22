@@ -75,9 +75,21 @@ class PosOrder(models.Model):
         if not uuids:
             return order_vals
 
+        # Only look inside this order. A uuid belonging to another order must
+        # never be touched here.
+        order_domain = []
+        if order_vals.get('id'):
+            order_domain = [('order_id', '=', order_vals['id'])]
+        elif order_vals.get('uuid'):
+            order_domain = [('order_id.uuid', '=', order_vals['uuid'])]
+        else:
+            return order_vals
+
         existing = {
             line.uuid: line.id
-            for line in self.env['pos.order.line'].sudo().search([('uuid', 'in', uuids)])
+            for line in self.env['pos.order.line'].sudo().search(
+                [('uuid', 'in', uuids)] + order_domain
+            )
         }
         if not existing:
             return order_vals
@@ -95,6 +107,24 @@ class PosOrder(models.Model):
                 normalized.append(cmd)
         order_vals['lines'] = normalized
         return order_vals
+
+    @api.model
+    def sync_from_ui(self, orders):
+        """Reuse lines that already exist instead of re-inserting them.
+
+        The POS frontend keeps its order in memory and serialises every line as
+        ``[0, 0, {...}]`` (create). When the order was already saved as a draft
+        (the signature request does that), the line exists in the database with
+        the same ``uuid``. Odoo would INSERT it again and hit
+        ``pos_order_line_uuid_unique``: "An order line with this uuid already
+        exists" — and the sale never completes.
+
+        Rewrite those create-commands to ``[1, id, {...}]`` (update) before the
+        core sync runs. Scoped to lines belonging to the same draft order.
+        """
+        for order_vals in orders:
+            self._greengate_normalize_line_commands(order_vals)
+        return super().sync_from_ui(orders)
 
     @api.model
     def register_greengate_signature_from_ui(self, order_vals):
