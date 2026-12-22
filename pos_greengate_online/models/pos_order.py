@@ -75,12 +75,13 @@ class PosOrder(models.Model):
         if not uuids:
             return order_vals
 
-        # Only look inside this order. A uuid belonging to another order must
-        # never be touched here.
+        # Scope by the order's uuid, never by id: the frontend's order id is a
+        # temporary string until the order is saved, so a domain on
+        # ``order_vals['id']`` finds nothing and the clash comes back. The
+        # line uuid itself is unique across the table, and the order uuid tells
+        # us which order the line must belong to.
         order_domain = []
-        if order_vals.get('id'):
-            order_domain = [('order_id', '=', order_vals['id'])]
-        elif order_vals.get('uuid'):
+        if order_vals.get('uuid'):
             order_domain = [('order_id.uuid', '=', order_vals['uuid'])]
         else:
             return order_vals
