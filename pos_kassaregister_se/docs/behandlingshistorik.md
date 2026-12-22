@@ -18,10 +18,32 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.8.1 | 2026-12-18 | Journalminnet kunde inte skrivas av en inloggad användare (saknade sudo) | Nej | — |
 | 18.0.1.8.2 | 2026-12-18 | ACL: POS-manager saknade create på kvitton, journalminne och dagrapporter | Nej | — |
 | 18.0.1.8.3 | 2026-12-18 | Kontrollkoden och kopie-räknaren skrevs utan sudo — AccessError för inloggad användare | Nej | — |
+| 18.0.1.8.4 | 2026-12-22 | Radspärren blockerade Odoos kostnadsberäkning efter betalning | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.8.4 — 2026-12-22
+
+**Reglerad:** Nej — felrättning. Inga reglerade funktioner ändras.
+
+**Vad som ändrades.** Radspärren i `pos.order.line.write()` tillåter nu
+`total_cost` och `is_total_cost_computed` även när försäljningen är
+registrerad.
+
+**Varför det spelar roll.** Odoo:s `_compute_total_cost_in_real_time`
+skriver de två fälten på orderraden **efter** att ordern blivit `paid`.
+Spärren stoppade det och hela försäljningen föll med
+*"En rad i en registrerad försäljning kan inte ändras"* — kassören kunde
+inte slutföra köpet.
+
+Fälten är beräknade ur produktens kostnad. De ingår inte i den registrerade
+försäljningen, syns inte på kvittot och sparas inte i journalminnet.
+
+**Verifiering.** En försäljning kan slutföras; en ändring av `price_unit`
+på en registrerad rad nekas fortfarande.
+
 
 ### 18.0.1.8.3 — 2026-12-18
 

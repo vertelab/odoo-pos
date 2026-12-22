@@ -155,14 +155,21 @@ class PosOrderLine(models.Model):
 
     _inherit = 'pos.order.line'
 
+    # Cost-accounting fields Odoo writes on the line after the sale is paid
+    # (``_compute_total_cost_in_real_time``). They are derived from the
+    # product's cost, not part of the registered sale, and are not shown on
+    # the receipt or in the journal memory.
+    _COST_ONLY_FIELDS = {'total_cost', 'is_total_cost_computed'}
+
     def write(self, vals):
         """Block modification of a line belonging to a completed sale."""
-        if any(line.order_id.state in ('paid', 'done') for line in self):
-            raise UserError(_(
-                "En rad i en registrerad försäljning kan inte ändras. "
-                "Kassaregistret måste bevara samtliga transaktioner "
-                "(6 kap. 1 § SKVFS 2021:17)."
-            ))
+        if set(vals) - self._COST_ONLY_FIELDS:
+            if any(line.order_id.state in ('paid', 'done') for line in self):
+                raise UserError(_(
+                    "En rad i en registrerad försäljning kan inte ändras. "
+                    "Kassaregistret måste bevara samtliga transaktioner "
+                    "(6 kap. 1 § SKVFS 2021:17)."
+                ))
         return super().write(vals)
 
     def unlink(self):
