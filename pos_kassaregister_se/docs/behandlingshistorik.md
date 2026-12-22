@@ -16,10 +16,38 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.7.0 | 2026-12-18 | Kvittots sidfot: modellbeteckning Odoo POS SE, programversion 18.0.1.6.0 (deklarerad) | Ja | *väntar* |
 | 18.0.1.8.0 | 2026-12-18 | Kvittots sidfot: en rad — Odoo POS SE (programversionsraden borttagen) | Ja | *väntar* |
 | 18.0.1.8.1 | 2026-12-18 | Journalminnet kunde inte skrivas av en inloggad användare (saknade sudo) | Nej | — |
+| 18.0.1.8.2 | 2026-12-18 | ACL: POS-manager saknade create på kvitton, journalminne och dagrapporter | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.8.2 — 2026-12-18
+
+**Reglerad:** Nej — felrättning. Inga reglerade funktioner ändras; bara
+behörigheter.
+
+**Vad som ändrades.** `point_of_sale.group_pos_manager` fick `perm_create`
+(=1) på `pos.journal.entry`, `pos.receipt`, `pos.receipt.line`,
+`pos.receipt.tax.line`, `pos.receipt.payment.line`, `pos.report.z`,
+`pos.report.z.line`, `pos.report.x` och `pos.report.x.line`. `perm_unlink`
+är fortfarande 0 (legal record).
+
+**Varför det spelar roll.** Modulen var skriven för att köras som SUPERUSER
+(`odoo shell`) — bara `pos.registration.unit` och export-wizarden hade
+create-rätt. En **inloggad** användare fick:
+
+```
+Du har inte rättigheter att skapa Kassakvitto (pos.receipt)
+— Ingen grupp tillåter denna åtgärd för närvarande.
+```
+
+Vid varje försäljning skapas kvitto + rader + journalrad + (vid Z) rapport —
+allt nekades. Ingen kunde sälja i webbplatsen.
+
+**Verifiering.** En inloggad användare kan slutföra en försäljning;
+`create` på `pos.journal.entry` direkt nekas fortfarande (append-only).
+
 
 ### 18.0.1.8.1 — 2026-12-18
 
