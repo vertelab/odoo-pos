@@ -17,10 +17,30 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.8.0 | 2026-12-18 | Kvittots sidfot: en rad — Odoo POS SE (programversionsraden borttagen) | Ja | *väntar* |
 | 18.0.1.8.1 | 2026-12-18 | Journalminnet kunde inte skrivas av en inloggad användare (saknade sudo) | Nej | — |
 | 18.0.1.8.2 | 2026-12-18 | ACL: POS-manager saknade create på kvitton, journalminne och dagrapporter | Nej | — |
+| 18.0.1.8.3 | 2026-12-18 | Kontrollkoden och kopie-räknaren skrevs utan sudo — AccessError för inloggad användare | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.8.3 — 2026-12-18
+
+**Reglerad:** Nej — felrättning. Inga reglerade funktioner ändras.
+
+**Vad som ändrades.** Två `write()`-anrop i `pos_receipt.py` görs nu med
+`sudo()`: `control_code` (i `_sign_with_control_unit`) och `copy_count`
+(i `_produce` vid kopia). `perm_write` på `pos.receipt` är 0 — kvittot är
+en legal record, och ORM:ets `write()`-override tillåter bara de två
+fälten.
+
+**Varför det spelar roll.** En inloggad användare fick `AccessError:
+Du har inte rättigheter att ändra Kassakvitto (pos.receipt)` mitt i
+försäljningen — kontrollkoden skrivs på kvittot efter att det skapats.
+Försäljningen kunde inte slutföras.
+
+**Verifiering.** En inloggad användare kan slutföra en försäljning; kvittot
+får kontrollkod och kopian räknas upp.
+
 
 ### 18.0.1.8.2 — 2026-12-18
 

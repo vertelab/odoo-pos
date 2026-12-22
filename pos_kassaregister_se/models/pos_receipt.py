@@ -271,7 +271,11 @@ class PosReceipt(models.Model):
                 "försäljningen registreras inte som genomförd "
                 "(7 kap. 1 § SKVFS 2021:17)."
             ))
-        self.write({'control_code': code})
+        # sudo(): the control code is written by the register itself, not by
+        # the user. perm_write on pos.receipt is 0 (the receipt is a legal
+        # record — the ORM write() override allows only copy_count and
+        # control_code). Without sudo() a logged-in user got AccessError.
+        self.sudo().write({'control_code': code})
         return code
 
     def _receipt_data(self):
@@ -361,7 +365,9 @@ class PosReceipt(models.Model):
                     "Endast en kopia av ett kassakvitto får framställas "
                     "(7 kap. 2 § SKVFS 2021:17)."
                 ))
-            original.write({'copy_count': original.copy_count + 1})
+            # sudo(): copy_count is the copy counter on a legal record;
+            # the ORM write() override allows only copy_count/control_code.
+            original.sudo().write({'copy_count': original.copy_count + 1})
             sequence = original.sequence
             copy_of = original.id
         else:
