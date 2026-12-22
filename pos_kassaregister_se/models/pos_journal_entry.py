@@ -332,7 +332,13 @@ class PosJournalEntry(models.Model):
         # The hash must be computed before create(): journal entries are
         # immutable, so there is no second write to attach it afterwards.
         vals['entry_hash'] = self._hash_vals(vals)
-        return self.create(vals)
+        # sudo(): journal memory entries are written by the register itself,
+        # not by the user. No group has perm_create on pos.journal.entry —
+        # the table is append-only (UPDATE/DELETE revoked) and the ORM write/
+        # unlink overrides refuse changes. Without sudo() every sale failed
+        # with "Ingen grupp tillåter denna åtgärd för närvarande" for a
+        # logged-in user (the odoo shell runs as SUPERUSER and hid it).
+        return self.sudo().create(vals)
 
     # ------------------------------------------------------------------
     # Chain verification

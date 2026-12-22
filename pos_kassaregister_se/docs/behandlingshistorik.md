@@ -15,10 +15,37 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.6.2 | 2026-12-17 | GreenGate-integrationens signaturfält nekades av write-spärren | Nej | — |
 | 18.0.1.7.0 | 2026-12-18 | Kvittots sidfot: modellbeteckning Odoo POS SE, programversion 18.0.1.6.0 (deklarerad) | Ja | *väntar* |
 | 18.0.1.8.0 | 2026-12-18 | Kvittots sidfot: en rad — Odoo POS SE (programversionsraden borttagen) | Ja | *väntar* |
+| 18.0.1.8.1 | 2026-12-18 | Journalminnet kunde inte skrivas av en inloggad användare (saknade sudo) | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.8.1 — 2026-12-18
+
+**Reglerad:** Nej — felrättning. Journalminnets innehåll, händelsetyper och
+hash-kedjan är oförändrade.
+
+**Vad som ändrades.** `_log_event()` skapar journalraden med `self.sudo().create(vals)`
+i stället för `self.create(vals)`.
+
+**Varför det spelar roll.** Ingen grupp har `perm_create` på
+`pos.journal.entry` — tabellen är append-only (UPDATE/DELETE återkallade) och
+ORM:ets `write`/`unlink` nekar ändringar. En **inloggad användare** fick
+därför:
+
+```
+Du har inte rättigheter att skapa Cash Register Journal memory Entry
+(pos.journal.entry) — Ingen grupp tillåter denna åtgärd för närvarande.
+```
+
+Följden: ingen kunde öppna en session eller slutföra en försäljning i
+webbplatsen. Felet syntes inte vid utveckling eftersom `odoo shell` kör som
+SUPERUSER (`__system__`), som kringgår ACL.
+
+**Verifiering.** En inloggad användare kan öppna session och slutföra en
+försäljning; journalraden skrivs och hash-kedjan håller.
+
 
 ### 18.0.1.8.0 — 2026-12-18
 
