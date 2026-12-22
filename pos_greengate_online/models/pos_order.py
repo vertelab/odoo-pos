@@ -54,6 +54,49 @@ class PosOrder(models.Model):
         return res
 
     @api.model
+    def _greengate_normalize_line_commands(self, order_vals):
+        """Turn create-commands into update-commands for lines that already exist.
+
+        The POS frontend serialises a new order line as ``[0, 0, {...}]``. When the
+        order was already saved as a draft (by an earlier signature request), the
+        line exists in the database with the same ``uuid``. Odoo then tries to
+        INSERT it again and hits ``pos_order_line_uuid_unique``:
+        "An order line with this uuid already exists".
+
+        Rewrite those commands to ``[1, existing_id, {...}]`` so the existing row
+        is updated instead of duplicated.
+        """
+        lines = order_vals.get('lines') or []
+        uuids = [
+            cmd[2].get('uuid')
+            for cmd in lines
+            if len(cmd) > 2 and isinstance(cmd[2], dict) and cmd[2].get('uuid')
+        ]
+        if not uuids:
+            return order_vals
+
+        existing = {
+            line.uuid: line.id
+            for line in self.env['pos.order.line'].sudo().search([('uuid', 'in', uuids)])
+        }
+        if not existing:
+            return order_vals
+
+        normalized = []
+        for cmd in lines:
+            if (
+                cmd[0] == 0
+                and len(cmd) > 2
+                and isinstance(cmd[2], dict)
+                and cmd[2].get('uuid') in existing
+            ):
+                normalized.append([1, existing[cmd[2]['uuid']], cmd[2]])
+            else:
+                normalized.append(cmd)
+        order_vals['lines'] = normalized
+        return order_vals
+
+    @api.model
     def register_greengate_signature_from_ui(self, order_vals):
         """
         Create/Update a draft order and register it with GreenGate to get a signature.
@@ -61,13 +104,15 @@ class PosOrder(models.Model):
         """
         # Ensure we have a draft order first
         order_vals['state'] = 'draft'
+        # A repeated attempt must not re-insert lines that already exist (uuid clash)
+        order_vals = self._greengate_normalize_line_commands(order_vals)
         # We use sync_from_ui logic to create/update the order
         pos_order_id = self.sync_from_ui([order_vals])
         order = self.browse(pos_order_id['pos.order'][0]['id'])
-        
+
         # Register with GreenGate
         order._greengate_register_receipt()
-        
+
         if order.green_gate_signature:
             return {
                 'green_gate_signature': order.green_gate_signature,
