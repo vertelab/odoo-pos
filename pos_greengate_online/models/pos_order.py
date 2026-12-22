@@ -1,7 +1,10 @@
+import json
 import logging
 import time
 
 from odoo import fields, models, api
+
+from .greengate_api_log import vat_class_for
 
 _logger = logging.getLogger(__name__)
 
@@ -54,118 +57,106 @@ class PosOrder(models.Model):
         return res
 
     @api.model
-    def _greengate_normalize_line_commands(self, order_vals):
-        """Turn create-commands into update-commands for lines that already exist.
-
-        The POS frontend serialises a new order line as ``[0, 0, {...}]``. When the
-        order was already saved as a draft (by an earlier signature request), the
-        line exists in the database with the same ``uuid``. Odoo then tries to
-        INSERT it again and hits ``pos_order_line_uuid_unique``:
-        "An order line with this uuid already exists".
-
-        Rewrite those commands to ``[1, existing_id, {...}]`` so the existing row
-        is updated instead of duplicated.
-        """
-        lines = order_vals.get('lines') or []
-        uuids = [
-            cmd[2].get('uuid')
-            for cmd in lines
-            if len(cmd) > 2 and isinstance(cmd[2], dict) and cmd[2].get('uuid')
-        ]
-        if not uuids:
-            return order_vals
-
-        # Scope by the order's uuid, never by id: the frontend's order id is a
-        # temporary string until the order is saved, so a domain on
-        # ``order_vals['id']`` finds nothing and the clash comes back. The
-        # line uuid itself is unique across the table, and the order uuid tells
-        # us which order the line must belong to.
-        order_domain = []
-        if order_vals.get('uuid'):
-            order_domain = [('order_id.uuid', '=', order_vals['uuid'])]
-        else:
-            return order_vals
-
-        existing = {
-            line.uuid: line.id
-            for line in self.env['pos.order.line'].sudo().search(
-                [('uuid', 'in', uuids)] + order_domain
-            )
-        }
-        if not existing:
-            return order_vals
-
-        # The frontend also puts a local id on each line's ``order_id``
-        # ("xxx_1" serialises to parseInt -> 1). That id belongs to a temporary
-        # record, not to a row in the database, so writing it raises
-        # "Uppgiften finns inte eller har raderats (pos.order(1,))". Point it at
-        # the real order instead.
-        real_order = self.env['pos.order'].sudo().search(
-            [('uuid', '=', order_vals['uuid'])], limit=1
-        )
-        real_order_id = real_order.id if real_order else False
-
-        normalized = []
-        for cmd in lines:
-            if len(cmd) > 2 and isinstance(cmd[2], dict):
-                data = cmd[2]
-                if data.get('order_id') and real_order_id \
-                        and data['order_id'] != real_order_id:
-                    data = dict(data, order_id=real_order_id)
-                    cmd = [cmd[0], cmd[1], data]
-            if (
-                cmd[0] == 0
-                and len(cmd) > 2
-                and isinstance(cmd[2], dict)
-                and cmd[2].get('uuid') in existing
-            ):
-                normalized.append([1, existing[cmd[2]['uuid']], cmd[2]])
+    def _greengate_vat_snapshot(self, order_vals):
+        """VAT entries for an order that only exists in the frontend payload."""
+        Tax = self.env['account.tax']
+        by_class = {}
+        for cmd in order_vals.get('lines') or []:
+            if len(cmd) < 3 or not isinstance(cmd[2], dict):
+                continue
+            vals = cmd[2]
+            subtotal = vals.get('price_subtotal') or 0.0
+            tax_ids = vals.get('tax_ids') or []
+            if tax_ids and isinstance(tax_ids[0], (list, tuple)):
+                ids = []
+                for tcmd in tax_ids:
+                    if tcmd and tcmd[0] == 6:
+                        ids = tcmd[2] or []
             else:
-                normalized.append(cmd)
-        order_vals['lines'] = normalized
-        return order_vals
-
-    @api.model
-    def sync_from_ui(self, orders):
-        """Reuse lines that already exist instead of re-inserting them.
-
-        The POS frontend keeps its order in memory and serialises every line as
-        ``[0, 0, {...}]`` (create). When the order was already saved as a draft
-        (the signature request does that), the line exists in the database with
-        the same ``uuid``. Odoo would INSERT it again and hit
-        ``pos_order_line_uuid_unique``: "An order line with this uuid already
-        exists" — and the sale never completes.
-
-        Rewrite those create-commands to ``[1, id, {...}]`` (update) before the
-        core sync runs. Scoped to lines belonging to the same draft order.
-        """
-        for order_vals in orders:
-            self._greengate_normalize_line_commands(order_vals)
-        return super().sync_from_ui(orders)
+                ids = tax_ids
+            for tax in Tax.browse(ids):
+                vat_class = vat_class_for(tax.amount)
+                entry = by_class.setdefault(vat_class, {
+                    'class': vat_class,
+                    'percentage': float(tax.amount),
+                    'amount': 0.0,
+                })
+                entry['amount'] += subtotal * (tax.amount / 100.0)
+        return [by_class[k] for k in sorted(by_class)]
 
     @api.model
     def register_greengate_signature_from_ui(self, order_vals):
-        """
-        Create/Update a draft order and register it with GreenGate to get a signature.
-        Called from the POS UI before final validation.
-        """
-        # Ensure we have a draft order first
-        order_vals['state'] = 'draft'
-        # A repeated attempt must not re-insert lines that already exist (uuid clash)
-        order_vals = self._greengate_normalize_line_commands(order_vals)
-        # We use sync_from_ui logic to create/update the order
-        pos_order_id = self.sync_from_ui([order_vals])
-        order = self.browse(pos_order_id['pos.order'][0]['id'])
+        """Request a GreenGate signature before the order is validated.
 
-        # Register with GreenGate
-        order._greengate_register_receipt()
+        Nothing is saved. The order still lives only in the POS frontend, so the
+        receipt is signed from the payload and the signature is kept on the API
+        log, keyed by the order's uuid, for the validated order to adopt.
 
-        if order.green_gate_signature:
+        Saving a draft here is what broke validation: the order, its lines and
+        its payments were written to the database, and the frontend then sent
+        the very same records again on validation (create commands carrying the
+        same uuids), colliding on the unique uuid constraints.
+        """
+        session = self.env['pos.session'].sudo().browse(order_vals.get('session_id') or 0)
+        cfg = session.config_id
+        if not cfg or not cfg.use_greengate:
+            return False
+        order_uuid = order_vals.get('uuid')
+        if not order_uuid:
+            return False
+
+        log = self.env['greengate.api.log'].sudo().search([
+            ('order_uuid', '=', order_uuid),
+            ('green_gate_signature', '!=', False),
+        ], order='id desc', limit=1)
+
+        if not log:
+            receipt_id = self._greengate_next_receipt_id(cfg)
+            log = self._greengate_send(
+                cfg,
+                {
+                    'order_uuid': order_uuid,
+                    'order_amount_total': order_vals.get('amount_total') or 0.0,
+                    'order_amount_tax': order_vals.get('amount_tax') or 0.0,
+                    'vat_snapshot': json.dumps(self._greengate_vat_snapshot(order_vals)),
+                },
+                receipt_id,
+                first_is_new_session=True,
+            )
+
+        if log.green_gate_signature:
             return {
-                'green_gate_signature': order.green_gate_signature,
-                'unit_id': order.unit_id,
+                'green_gate_signature': log.green_gate_signature,
+                'unit_id': log.unit_id,
             }
         return False
+
+    def _greengate_adopt_signature(self):
+        """Link the pre-validated signature to this order and take it over.
+
+        The signature was requested while the order was still only in the POS
+        frontend, so the API log carries it under the order's uuid. Once the
+        order exists, the log gets its pos_order_id and the order gets the
+        signature — no second request to GreenGate for the same receipt.
+        """
+        self.ensure_one()
+        if not self.uuid:
+            return False
+        log = self.env['greengate.api.log'].sudo().search([
+            ('order_uuid', '=', self.uuid),
+            ('green_gate_signature', '!=', False),
+            ('pos_order_id', '=', False),
+        ], order='id desc', limit=1)
+        if not log:
+            return False
+        log.sudo().write({'pos_order_id': self.id})
+        if not self.green_gate_signature:
+            self.sudo().write({
+                'green_gate_signature': log.green_gate_signature,
+                'unit_id': log.unit_id or self.unit_id,
+                'greengate_receipt_id': log.greengate_receipt_id or self.greengate_receipt_id,
+            })
+        return True
 
     def action_view_green_gate_api_log(self):
         self.ensure_one()
@@ -178,97 +169,76 @@ class PosOrder(models.Model):
             "domain": [("pos_order_id", "=", self.id)],
         }
 
-    def _get_next_greengate_receipt_id(self):
-        """
-        Allocate a ReceiptId for this order, if not already set.
-        SELECT FOR UPDATE locks the config row to prevent race conditions
-        between concurrent cashier sessions.
-        """
-        self.ensure_one()
-        if self.greengate_receipt_id:
-            return self.greengate_receipt_id
+    @api.model
+    def _greengate_next_receipt_id(self, cfg):
+        """Allocate a ReceiptId from the config counter.
 
+        SELECT FOR UPDATE locks the config row so concurrent cashier sessions
+        cannot take the same number.
+        """
         self.env.cr.execute(
             "SELECT greengate_receipt_id FROM pos_config WHERE id = %s FOR UPDATE",
-            (self.config_id.id,),
+            (cfg.id,),
         )
         next_id = self.env.cr.fetchone()[0]
         self.env.cr.execute(
             "UPDATE pos_config SET greengate_receipt_id = %s WHERE id = %s",
-            (next_id + 1, self.config_id.id),
+            (next_id + 1, cfg.id),
         )
-        self.config_id.invalidate_recordset(["greengate_receipt_id"])
-        self.greengate_receipt_id = next_id
+        cfg.invalidate_recordset(["greengate_receipt_id"])
         return next_id
 
-    def _get_next_greengate_serial_no(self):
-        """
-        Allocate the next SerialNo. Each retry gets a fresh one per GreenGate spec.
-        SELECT FOR UPDATE prevents concurrent allocation.
-        """
-        self.ensure_one()
+    @api.model
+    def _greengate_next_serial_no(self, cfg):
+        """Allocate the next SerialNo. Each retry gets a fresh one (GreenGate spec)."""
         self.env.cr.execute(
             "SELECT greengate_serial_no FROM pos_config WHERE id = %s FOR UPDATE",
-            (self.config_id.id,),
+            (cfg.id,),
         )
         current = self.env.cr.fetchone()[0]
         self.env.cr.execute(
             "UPDATE pos_config SET greengate_serial_no = %s WHERE id = %s",
-            (current + 1, self.config_id.id),
+            (current + 1, cfg.id),
         )
-        self.config_id.invalidate_recordset(["greengate_serial_no"])
+        cfg.invalidate_recordset(["greengate_serial_no"])
         return current
 
-    def _should_attempt_be_new_session(self, attempt: int) -> int:
-        return 1 if attempt == 0 and not self.greengate_log_ids else 0
+    def _get_next_greengate_receipt_id(self):
+        """Allocate a ReceiptId for this order, if not already set."""
+        self.ensure_one()
+        if self.greengate_receipt_id:
+            return self.greengate_receipt_id
+        next_id = self._greengate_next_receipt_id(self.config_id)
+        self.greengate_receipt_id = next_id
+        return next_id
 
-    def _create_attempt_log(self, *, attempt, greengate_receipt_id, greengate_serial_no):
-        cfg = self.config_id
-        return self.env["greengate.api.log"].create({
-            "pos_order_id": self.id,
-            "pos_config_id": cfg.id,
-            "receipt_type": cfg._get_greengate_receipt_type(),
-            "url": cfg._get_greengate_api_url(),
-            "greengate_is_new_session": self._should_attempt_be_new_session(attempt),
-            "greengate_receipt_id": greengate_receipt_id,
-            "greengate_serial_no": greengate_serial_no,
-        })
+    def _greengate_send(self, cfg, log_vals, receipt_id, first_is_new_session):
+        """Send RegisterReceipt following the §8.6 retry rules; return the last log.
 
-
-    def _greengate_register_receipt(self):
-        """
-        Register this order with GreenGate, following §8.6 retry rules:
-        - Already signed → skip.
-        - Timeout → retry up to 2 times.
-        - UNIT_BUSY (5) / SERVER_BUSY (97) → wait 1s, retry up to 5 times.
+        - Timeout -> retry up to 2 times.
+        - UNIT_BUSY (5) / SERVER_BUSY (97) -> wait 1s, retry up to 5 times.
         - Each retry gets a fresh SerialNo; ReceiptId stays the same.
         """
-        self.ensure_one()
-
-        if not self.config_id.use_greengate:
-            return
-
-        if self.green_gate_signature:
-            _logger.info("Order %s already has a GreenGate signature, skipping.", self.id)
-            return
-
-        greengate_receipt_id = self._get_next_greengate_receipt_id()
         timeout_attempts = 0
         busy_attempts = 0
         attempt = 0
 
         while True:
-            greengate_serial_no = self._get_next_greengate_serial_no()
-            log = self._create_attempt_log(
-                attempt=attempt,
-                greengate_receipt_id=greengate_receipt_id,
-                greengate_serial_no=greengate_serial_no,
-            )
+            serial_no = self._greengate_next_serial_no(cfg)
+            log = self.env["greengate.api.log"].create(dict(
+                log_vals,
+                pos_config_id=cfg.id,
+                receipt_type=cfg._get_greengate_receipt_type(),
+                url=cfg._get_greengate_api_url(),
+                greengate_is_new_session=1 if attempt == 0 and first_is_new_session else 0,
+                greengate_receipt_id=receipt_id,
+                greengate_serial_no=serial_no,
+            ))
             log.greengate_register_receipt()
 
             # Success
             if log.status_code == "200" and log.response_type != "Fault":
-                break
+                return log
 
             # UNIT_BUSY / SERVER_BUSY
             if log.status_code == "200" and log.fault_code in BUSY_FAULT_CODES:
@@ -277,8 +247,8 @@ class PosOrder(models.Model):
                     attempt += 1
                     time.sleep(1)
                     continue
-                _logger.error("GreenGate: order %s hit BUSY limit.", self.id)
-                break
+                _logger.error("GreenGate: receipt %s hit BUSY limit.", receipt_id)
+                return log
 
             # Timeout
             if log.status_code == "Timeout":
@@ -286,15 +256,39 @@ class PosOrder(models.Model):
                     timeout_attempts += 1
                     attempt += 1
                     continue
-                _logger.error("GreenGate: order %s hit Timeout limit.", self.id)
-                break
+                _logger.error("GreenGate: receipt %s hit Timeout limit.", receipt_id)
+                return log
 
             # Non-retryable
             _logger.error(
-                "GreenGate: order %s non-retryable error — status %s, fault %s.",
-                self.id, log.status_code, log.fault_code,
+                "GreenGate: receipt %s non-retryable error — status %s, fault %s.",
+                receipt_id, log.status_code, log.fault_code,
             )
-            break
+            return log
+
+
+    def _greengate_register_receipt(self):
+        """Register this order with GreenGate (creates the signature unless it exists)."""
+        self.ensure_one()
+
+        if not self.config_id.use_greengate:
+            return
+
+        # A signature is normally requested from the frontend before validation.
+        # Link it and take it over rather than asking GreenGate twice.
+        if self._greengate_adopt_signature():
+            return
+
+        if self.green_gate_signature:
+            _logger.info("Order %s already has a GreenGate signature, skipping.", self.id)
+            return
+
+        self._greengate_send(
+            self.config_id,
+            {"pos_order_id": self.id},
+            self._get_next_greengate_receipt_id(),
+            first_is_new_session=not self.greengate_log_ids,
+        )
 
     def action_greengate_register_receipt(self):
         self.ensure_one()

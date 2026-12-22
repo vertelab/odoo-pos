@@ -1,3 +1,4 @@
+import json
 import logging
 from xml.etree import ElementTree as ET
 
@@ -48,6 +49,14 @@ def _get_text(element, tag_name: str) -> str:
     found = _find_tag(element, tag_name)
     return found.text if found is not None else ""
 
+VAT_CLASS_BY_RATE = {25.0: 1, 12.0: 2, 6.0: 3, 0.0: 4}
+
+
+def vat_class_for(tax_amount) -> int:
+    """Return GreenGate's VAT class for a Swedish VAT rate."""
+    return VAT_CLASS_BY_RATE.get(float(tax_amount or 0.0), 1)
+
+
 def _pretty_xml(xml_string: str) -> str:
     try:
         root = ET.fromstring(xml_string)
@@ -82,6 +91,14 @@ class GreenGateApiLog(models.Model):
     pos_order_id = fields.Many2one(
         "pos.order", string="POS Order", ondelete="set null", readonly=True
     )
+    # The signature is requested while the order still lives only in the POS
+    # frontend (nothing is stored yet). The receipt is then signed from the
+    # payload, and these fields snapshot what the XML needs — keyed by the
+    # order's uuid so the validated order can adopt the signature later.
+    order_uuid = fields.Char(string="POS Order UUID", readonly=True)
+    order_amount_total = fields.Float(string="Receipt Total", readonly=True)
+    order_amount_tax = fields.Float(string="Receipt Tax", readonly=True)
+    vat_snapshot = fields.Text(string="VAT Snapshot", readonly=True)
     pos_config_id = fields.Many2one("pos.config", string="POS", readonly=True)
 
     receipt_type = fields.Selection(
@@ -105,44 +122,56 @@ class GreenGateApiLog(models.Model):
     response = fields.Text(readonly=True)
     green_gate_signature = fields.Char(readonly=True)
 
+    def _vat_entries_from_order(self):
+        """VAT entries computed from the order's tax lines."""
+        entries = []
+        seen_classes = set()
+        for tax in self.pos_order_id.lines.mapped('tax_ids'):
+            vat_class = self._resolve_vat_class(tax.amount)
+            if vat_class in seen_classes:
+                continue
+            seen_classes.add(vat_class)
+            tax_amount = sum(
+                l.price_subtotal * (tax.amount / 100)
+                for l in self.pos_order_id.lines
+                if tax in l.tax_ids
+            )
+            entries.append({
+                'class': vat_class,
+                'percentage': float(tax.amount),
+                'amount': tax_amount,
+            })
+        return entries
+
     def _build_vat_list_element(self) -> ET.Element: # build vat list from order's tax lines
         self.ensure_one()
         vat_list_el = ET.Element("VatList")
 
-        tax_lines = self.pos_order_id.lines.filtered(lambda l: l.tax_ids)
-        seen_classes = set()
+        if self.pos_order_id:
+            entries = self._vat_entries_from_order()
+        else:
+            # Signed before the order was saved — use the payload snapshot.
+            entries = json.loads(self.vat_snapshot or "[]")
 
-        for line in tax_lines:
-            for tax in line.tax_ids:
-                vat_class = self._resolve_vat_class(tax.amount)
-                if vat_class in seen_classes:
-                    continue
-                seen_classes.add(vat_class)
-
-                tax_amount = sum(
-                    l.price_subtotal * (tax.amount / 100)
-                    for l in self.pos_order_id.lines
-                    if tax in l.tax_ids
-                )
-
-                vat_el = ET.SubElement(vat_list_el, "Vat")
-                ET.SubElement(vat_el, "Class").text = str(vat_class)
-                ET.SubElement(vat_el, "Percentage").text = _format_amount(tax.amount)
-                ET.SubElement(vat_el, "Amount").text = _format_amount(tax_amount)
+        for entry in entries:
+            vat_el = ET.SubElement(vat_list_el, "Vat")
+            ET.SubElement(vat_el, "Class").text = str(entry['class'])
+            ET.SubElement(vat_el, "Percentage").text = _format_amount(entry['percentage'])
+            ET.SubElement(vat_el, "Amount").text = _format_amount(entry['amount'])
 
         if not len(vat_list_el):
             vat_el = ET.SubElement(vat_list_el, "Vat")
             ET.SubElement(vat_el, "Class").text = "1"
             ET.SubElement(vat_el, "Percentage").text = "25,00"
             ET.SubElement(vat_el, "Amount").text = _format_amount(
-                self.pos_order_id.amount_tax
+                self.pos_order_id.amount_tax if self.pos_order_id
+                else self.order_amount_tax
             )
 
         return vat_list_el
 
     def _resolve_vat_class(self, tax_amount: float) -> int:
-        mapping = {25.0: 1, 12.0: 2, 6.0: 3, 0.0: 4}
-        return mapping.get(float(tax_amount), 1)
+        return vat_class_for(tax_amount)
 
     def _build_receipt_xml(self) -> bytes:
         """
@@ -152,6 +181,7 @@ class GreenGateApiLog(models.Model):
         self.ensure_one()
         cfg = self.pos_config_id
         order = self.pos_order_id
+        receipt_total = order.amount_total if order else self.order_amount_total
 
         dt_local = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         date_str = dt_local.strftime("%Y%m%d%H%M")
@@ -173,7 +203,7 @@ class GreenGateApiLog(models.Model):
             ("Date", date_str),
             ("ReceiptId", str(self.greengate_receipt_id)),
             ("ReceiptType", self.receipt_type),
-            ("ReceiptTotal", _format_amount(order.amount_total)),
+            ("ReceiptTotal", _format_amount(receipt_total)),
             ("NegativeTotal", "0,00"),
         ]
         for tag, value in fields_map:
@@ -256,6 +286,8 @@ class GreenGateApiLog(models.Model):
         """Push signature and unit_id back to the POS order if not already set."""
         self.ensure_one()
         order = self.pos_order_id
+        if not order:
+            return
         if (
                 self.response_type == "RegisterReceiptResponse"
                 and self.green_gate_signature
