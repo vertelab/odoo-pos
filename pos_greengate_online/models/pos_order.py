@@ -95,8 +95,24 @@ class PosOrder(models.Model):
         if not existing:
             return order_vals
 
+        # The frontend also puts a local id on each line's ``order_id``
+        # ("xxx_1" serialises to parseInt -> 1). That id belongs to a temporary
+        # record, not to a row in the database, so writing it raises
+        # "Uppgiften finns inte eller har raderats (pos.order(1,))". Point it at
+        # the real order instead.
+        real_order = self.env['pos.order'].sudo().search(
+            [('uuid', '=', order_vals['uuid'])], limit=1
+        )
+        real_order_id = real_order.id if real_order else False
+
         normalized = []
         for cmd in lines:
+            if len(cmd) > 2 and isinstance(cmd[2], dict):
+                data = cmd[2]
+                if data.get('order_id') and real_order_id \
+                        and data['order_id'] != real_order_id:
+                    data = dict(data, order_id=real_order_id)
+                    cmd = [cmd[0], cmd[1], data]
             if (
                 cmd[0] == 0
                 and len(cmd) > 2
