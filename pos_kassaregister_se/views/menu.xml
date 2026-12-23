@@ -15,6 +15,13 @@
         <field name="sequence">10</field>
     </record>
 
+    <record id="menu_pos_receipt" model="ir.ui.menu">
+        <field name="name">Kvitton</field>
+        <field name="parent_id" ref="menu_kassaregister_root"/>
+        <field name="action" ref="action_pos_receipt"/>
+        <field name="sequence">15</field>
+    </record>
+
     <record id="menu_pos_journal_entry" model="ir.ui.menu">
         <field name="name">Journal Memory</field>
         <field name="parent_id" ref="menu_kassaregister_root"/>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Kvitton (pos.receipt)
+         ================================================================ -->
+    <record id="view_pos_receipt_list" model="ir.ui.view">
+        <field name="name">pos.receipt.list</field>
+        <field name="model">pos.receipt</field>
+        <field name="arch" type="xml">
+            <list string="Kvitton" create="false" edit="false" delete="false">
+                <field name="unit_id"/>
+                <field name="kind"/>
+                <field name="sequence"/>
+                <field name="produced_at"/>
+                <field name="order_id"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="control_code"/>
+                <field name="copy_count"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_receipt_form" model="ir.ui.view">
+        <field name="name">pos.receipt.form</field>
+        <field name="model">pos.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Kvitto" create="false" edit="false" delete="false">
+                <header>
+                    <button name="%(action_report_pos_receipt)d" type="action"
+                            string="Skriv ut" class="btn-primary"
+                            icon="fa-print"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Företagsuppgifter">
+                            <field name="company_name"/>
+                            <field name="company_vat"/>
+                            <field name="street"/>
+                            <field name="zip"/>
+                            <field name="city"/>
+                        </group>
+                        <group string="Kvitto">
+                            <field name="unit_id"/>
+                            <field name="kind"/>
+                            <field name="sequence"/>
+                            <field name="produced_at"/>
+                            <field name="order_id"/>
+                            <field name="copy_of_id" invisible="not copy_of_id"/>
+                            <field name="copy_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Belopp">
+                            <field name="amount_total"/>
+                            <field name="amount_tax"/>
+                            <field name="amount_total_sek"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Kontrollenhet">
+                            <field name="register_name"/>
+                            <field name="control_unit_serial"/>
+                            <field name="control_code"/>
+                            <field name="is_electronic"/>
+                            <field name="is_training"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rader" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal_incl"/>
+                                    <field name="discount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Moms" name="taxes">
+                            <field name="tax_line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="rate"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Betalning" name="payments">
+                            <field name="payment_line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pos_receipt" model="ir.actions.act_window">
+        <field name="name">Kvitton</field>
+        <field name="res_model">pos.receipt</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Inga kvitton ännu
+            </p>
+            <p>
+                Ett kvitto skapas automatiskt när en försäljning registreras.
+            </p>
+        </field>
+    </record>
+
+</odoo>

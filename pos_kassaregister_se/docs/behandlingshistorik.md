@@ -19,10 +19,33 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.8.2 | 2026-12-18 | ACL: POS-manager saknade create på kvitton, journalminne och dagrapporter | Nej | — |
 | 18.0.1.8.3 | 2026-12-18 | Kontrollkoden och kopie-räknaren skrevs utan sudo — AccessError för inloggad användare | Nej | — |
 | 18.0.1.8.4 | 2026-12-22 | Radspärren blockerade Odoos kostnadsberäkning efter betalning | Nej | — |
+| 18.0.1.9.0 | 2026-12-23 | Kvittovy, Kvitton-meny och utskriftsknapp på ordern saknades helt | Nej | — |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.9.0 — 2026-12-23
+
+**Reglerad:** Nej — felrättning. Inga reglerade funktioner ändras.
+
+**Vad som ändrades.** Tre saker som saknades helt:
+
+- `views/pos_receipt_views.xml` — list- och formvy för `pos.receipt` samt
+  en aktion (`action_pos_receipt`).
+- Menyn **Kvitton** under Settings → Technical → Cash Register.
+- `views/pos_order_views.xml` — knappen **Skriv ut kvitto** i orderns
+  header (synlig när ordern är `paid`/`done`) och fliken **Kvitton** med
+  orderns kvitton (`receipt_ids`).
+
+**Varför det spelar roll.** `action_print_receipt` fanns som metod men
+ingen knapp pekade på den, och `pos.receipt` hade varken vy eller meny.
+Odoo 18 har ingen utskriftsknapp för kvitton i backend — alltså gick det
+inte att skriva ut en kopia (6 kap. 3 §) från användargränssnittet.
+
+**Verifiering.** Knappen och Kvitton-fliken finns i orderns formvy; menyn
+ligger under Settings → Technical → Cash Register → Kvitton.
+
 
 ### 18.0.1.8.4 — 2026-12-22
 

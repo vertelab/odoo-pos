@@ -20,7 +20,7 @@
 ##############################################################################
 {
     'name': 'POS Kassaregister SE',
-    'version': '18.0.1.8.4',
+    'version': '18.0.1.9.0',
     'category': 'Point of Sale',
     'summary': 'Swedish cash register (kassaregister) per SKVFS 2021:17',
     'description': """
@@ -74,6 +74,8 @@ later than two weeks before market release (8 kap. 4 §).
         'security/ir.model.access.csv',
         'views/pos_registration_unit_views.xml',
         'views/pos_journal_entry_views.xml',
+        'views/pos_receipt_views.xml',
+        'views/pos_order_views.xml',
         'views/pos_config_views.xml',
         'report/report_dagrapporter.xml',
         'report/receipt_kassaregister.xml',

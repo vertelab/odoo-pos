@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Kvitton på ordern: knapp för att skriva ut (eller skriva ut en
+         kopia) och en flik med orderns kvitton.
+
+         Odoo 18 har ingen utskriftsknapp för kvitton i backend — utan
+         denna knapp nås action_print_receipt inte från användargränssnittet.
+         ================================================================ -->
+    <record id="view_pos_order_form_kassaregister" model="ir.ui.view">
+        <field name="name">pos.order.form.kassaregister</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_print_receipt" type="object"
+                        string="Skriv ut kvitto"
+                        class="btn-primary"
+                        invisible="state not in ('paid', 'done')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Kvitton" name="kassaregister_receipts">
+                    <field name="receipt_ids" readonly="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="kind"/>
+                            <field name="sequence"/>
+                            <field name="produced_at"/>
+                            <field name="amount_total"/>
+                            <field name="control_code"/>
+                            <field name="copy_count"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
