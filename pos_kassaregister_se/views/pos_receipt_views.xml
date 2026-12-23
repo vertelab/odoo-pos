@@ -67,6 +67,7 @@
                             <field name="register_name"/>
                             <field name="control_unit_serial"/>
                             <field name="control_code"/>
+                            <field name="program_version"/>
                             <field name="is_electronic"/>
                             <field name="is_training"/>
                         </group>

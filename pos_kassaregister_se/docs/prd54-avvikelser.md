@@ -45,7 +45,7 @@ Varje krav har en rad. Status är **Uppfyllt**, **Delvis** eller **Saknas**.
 | 2.25 | Övriga registreringar som minskat dagens försäljningsbelopp och til... | **Uppfyllt** | `pos.report.z (returer)` | Returer redovisas separat som minskning av dagens försäljningsbelopp. |
 | 2.26 | Antal oavslutade försäljningar och belopp | **Uppfyllt** | `pos.report.z (oavslutade)` | Oavslutade försäljningar och deras belopp redovisas. |
 | 2.27 | X-dagrapport | **Uppfyllt** | `pos.report.x` | X-dagrapport kan tas fram utan att stänga dagen och förbrukar inget Z-löpnummer. |
-| 2.28 | Versionsnummer | **Uppfyllt** | `ir.module.module latest_version` | Versionsnummer skrivs i kvittots sidfot och i exportens systemblock. |
+| 2.28 | Versionsnummer | **Uppfyllt** | `pos.receipt.program_version` + `pos.journal.export._version()` | Versionsnumret skrivs i kvittots sidfot (sparat på kvittot vid framställningen) och i exportens systemblock. |
 | 2.29 | Modellbeteckning och tillverkningsnummer | **Uppfyllt** | `pos.registration.unit.model_designation` | Modellbeteckning (måste innehålla "SE") och tillverkningsnummer. |
 | 2.3 | Företagets namn och organisationsnummer eller personnummer | **Uppfyllt** | `pos.receipt.company_name, company_vat` | Företagets namn och organisationsnummer skrivs på kvittot. |
 | 2.30 | Prissättningsfunktion | **Delvis** | `—` | Prissättningsfunktion saknas i kassaläget. Se avvikelse nedan. |

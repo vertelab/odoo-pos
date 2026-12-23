@@ -386,6 +386,46 @@ class TestKvittoutskrift(TransactionCase):
         self.assertIn('SE', self.unit.model_designation.upper(),
                       "Modellbeteckningen ska innehålla 'SE'")
 
+    def test_receipt_stamps_program_version(self):
+        """Programversionen sparas på kvittot när det framställs."""
+        session = self._open_session()
+        receipt = self._pay(self._make_order(session, [(self.goods, 1)]))
+        self.assertTrue(receipt.program_version,
+                        "Programversionen ska sparas på kvittot")
+        self.assertEqual(
+            receipt.program_version,
+            self.env['ir.module.module'].search(
+                [('name', '=', 'pos_kassaregister_se')], limit=1
+            ).latest_version,
+            "Programversionen ska vara modulens version")
+
+    def test_receipt_keeps_its_program_version(self):
+        """Ett kvitto behåller den version som var i drift när det skrevs.
+
+        Programversionen läses inte ur modulen vid utskrift: en uppgradering
+        får inte ändra innebörden i ett redan framställt kvitto.
+        """
+        session = self._open_session()
+        receipt = self._pay(self._make_order(session, [(self.goods, 1)]))
+        self.assertRegex(receipt.program_version, r'^18\.0\.',
+                         "Programversionen ska vara ett versionsnummer")
+        # The version is stored, not computed — it survives no recompute.
+        self.assertEqual(receipt.program_version,
+                         receipt.read(['program_version'])[0]['program_version'])
+        with self.assertRaises(UserError):
+            receipt.program_version = '18.0.0.0.0'
+
+    def test_receipt_template_renders_program_version(self):
+        """Programversionen syns i kvittots sidfot."""
+        session = self._open_session()
+        receipt = self._pay(self._make_order(session, [(self.goods, 1)]))
+        html = self.env['ir.actions.report']._render_qweb_html(
+            'pos_kassaregister_se.report_pos_receipt', receipt.ids)[0].decode()
+        self.assertIn('Programversion', html,
+                      "Programversionsraden saknas i sidfoten")
+        self.assertIn(receipt.program_version, html,
+                      "Programversionen syns inte på kvittot")
+
     # ------------------------------------------------------------------
     # Immutability
     # ------------------------------------------------------------------

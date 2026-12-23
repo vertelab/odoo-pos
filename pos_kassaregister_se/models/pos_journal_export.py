@@ -29,6 +29,8 @@ from lxml import etree
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from .pos_module_version import module_version
+
 _logger = logging.getLogger(__name__)
 
 #: Namespaces from Skatteverket's schema.
@@ -270,9 +272,7 @@ class PosJournalExport(models.AbstractModel):
     @api.model
     def _version(self):
         """Return the module's version number for the export header."""
-        module = self.env['ir.module.module'].search(
-            [('name', '=', 'pos_kassaregister_se')], limit=1)
-        return module.latest_version or '18.0.1.3.0'
+        return module_version(self.env)
 
     # ------------------------------------------------------------------
     # One registration

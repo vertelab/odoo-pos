@@ -27,6 +27,8 @@ import logging
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from .pos_module_version import module_version
+
 _logger = logging.getLogger(__name__)
 
 #: Receipt kinds. Only ``sale`` and ``return`` consume a receipt number.
@@ -137,6 +139,19 @@ class PosReceipt(models.Model):
     # Field l — control unit manufacturing number
     control_unit_serial = fields.Char(
         string='Kontrollenhetens tillverkningsnummer', readonly=True)
+
+    # Program version — stamped on the receipt when it is produced.
+    # 4 kap. 3 § SKVFS 2021:17: the version designation must change with
+    # every change to the program. A receipt is a legal record, so the
+    # version is stored on the receipt rather than read from the module at
+    # print time: a receipt printed in March must keep showing the version
+    # that was in service in March, even after the module is upgraded.
+    program_version = fields.Char(
+        string='Programversion',
+        readonly=True,
+        help="Programversionen som var i drift när kvittot framställdes "
+             "(4 kap. 3 § SKVFS 2021:17).",
+    )
     control_code = fields.Char(
         string='Kontrollkod',
         readonly=True,
@@ -391,6 +406,7 @@ class PosReceipt(models.Model):
             'city': address['city'],
             'register_name': unit.name,
             'control_unit_serial': unit.control_unit_serial or '',
+            'program_version': module_version(self.env),
             'is_electronic': is_electronic,
             'currency_id': order.currency_id.id,
             'amount_total': order.amount_total,

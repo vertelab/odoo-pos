@@ -185,14 +185,17 @@
 
                 <div style="border-top: 1px dashed #000; margin: 4px 0;"/>
 
-                <!-- Sidfot: modellbeteckning (4 kap. 6 § SKVFS 2021:17).
-                     EN rad — "Odoo POS SE". Programversionen står inte på
-                     kvittot (den hör inte till de obligatoriska uppgifterna
-                     a–m); den finns i XML-exporten (4 kap. 4 §). -->
+                <!-- Sidfot: modellbeteckning (4 kap. 6 § SKVFS 2021:17) och
+                     programversion (4 kap. 3 §). Programversionen är SPARAD
+                     på kvittot (o.program_version) — den läses inte ur
+                     modulen här. Ett kvitto som skrevs ut i mars ska visa
+                     den version som var i drift i mars, även efter en
+                     uppgradering. -->
                 <div style="text-align: center; font-size: 8px;">
                     <div>
                         <span t-field="o.unit_id.model_designation"/>
                     </div>
+                    <div t-if="o.program_version">Programversion <span t-field="o.program_version"/></div>
                     <div t-if="o.kind == 'copy'">Kopia av kvitto <span t-field="o.sequence"/></div>
                 </div>
             </div>

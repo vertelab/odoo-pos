@@ -20,10 +20,47 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.8.3 | 2026-12-18 | Kontrollkoden och kopie-räknaren skrevs utan sudo — AccessError för inloggad användare | Nej | — |
 | 18.0.1.8.4 | 2026-12-22 | Radspärren blockerade Odoos kostnadsberäkning efter betalning | Nej | — |
 | 18.0.1.9.0 | 2026-12-23 | Kvittovy, Kvitton-meny och utskriftsknapp på ordern saknades helt | Nej | — |
+| 18.0.1.10.0 | 2026-12-23 | Kvittots sidfot: programversionen återinförd som sparat fält på kvittot | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.10.0 — 2026-12-23
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §) och programvarans
+versionsbeteckning (4 kap. 3 §).
+
+**Vad som ändrades.** Programversionen skrivs åter ut i kvittots sidfot,
+men nu som ett **sparat fält** på `pos.receipt` (`program_version`) som
+stämplas när kvittot framställs. Sidfoten är åter tre rader: modellbeteckning,
+`Programversion <version>`, och för kopior `Kopia av kvitto <löpnummer>`.
+
+Den delade hjälparen `pos_module_version.module_version(env)` läser
+modulens installerade version och används av både kvittot och XML-exporten
+(`pos.journal.export._version()`), som tidigare hade en egen fallback-sträng.
+
+**Varför sparat fält i stället för malltext.** Ett kvitto är en rättslig
+handling. Läses versionen ur modulen vid utskrift ändrar en uppgradering
+innebörden i ett redan framställt kvitto — ett kvitto från mars skulle plötsligt
+påstå en version som inte var i drift då. Med `program_version` sparat visar
+varje kvitto den version som var i drift när det framställdes (4 kap. 3 §:
+versionsbeteckningen ska ändras vid varje förändring av programvaran).
+
+**Fältet är skrivskyddat.** Det sätts vid `create()` och kan inte ändras
+efteråt — `write()`-spärren på `pos.receipt` tillåter alltjämt bara
+`copy_count` och `control_code`.
+
+**Verifiering.** `test_kvittoutskrift`:
+- `test_receipt_stamps_program_version` — versionen stämplas och motsvarar
+  modulens installerade version.
+- `test_receipt_keeps_its_program_version` — fältet är sparat, ändring nekas.
+- `test_receipt_template_renders_program_version` — raden syns i sidfoten.
+
+**Kvarstår.** Kvitton framställda under 18.0.1.8.0–18.0.1.9.0 saknar
+`program_version` (fältet fanns inte). Raden döljs för dem (`t-if`), i stället
+för att visa ett påhittat värde.
+
 
 ### 18.0.1.9.0 — 2026-12-23
 

@@ -38,7 +38,7 @@ denna deklaration:
 
 Programmet testas på tre nivåer:
 
-1. **Automatiska enhetstester** — 104 tester i Odoo:s testramverk, körda
+1. **Automatiska enhetstester** — 107 tester i Odoo:s testramverk, körda
    mot en testdatabas. Varje test motsvarar ett krav eller ett scenario i
    specifikationen. Samtliga tester är godkända vid deklarationsdatum.
 
