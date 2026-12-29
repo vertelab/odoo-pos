@@ -21,10 +21,39 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.8.4 | 2026-12-22 | Radspärren blockerade Odoos kostnadsberäkning efter betalning | Nej | — |
 | 18.0.1.9.0 | 2026-12-23 | Kvittovy, Kvitton-meny och utskriftsknapp på ordern saknades helt | Nej | — |
 | 18.0.1.10.0 | 2026-12-23 | Kvittots sidfot: programversionen återinförd som sparat fält på kvittot | Ja | *väntar* |
+| 18.0.1.11.0 | 2026-12-28 | Kvittots sidfot: programversionsraden borttagen igen — versionen sparas på kvittot men står inte i sidfoten | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.11.0 — 2026-12-28
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §).
+
+**Vad som ändrades.** Programversionsraden togs bort ur kvittots sidfot igen.
+Sidfoten är åter modellbeteckningen `Odoo POS SE` (plus `Kopia av kvitto N`
+på kopior). Fältet `pos.receipt.program_version` finns KVAR — versionen
+stämplas och sparas på kvittot, den visas bara inte på papperet.
+
+**Varför.** Beskedet är att programversionen inte ska stå på själva kvittot.
+Versionsnumret hör inte till de obligatoriska uppgifterna a–m i 7 kap. 1 §;
+det ska kunna läsas i klartext genom en funktion i kassaregistret (4 kap. 4 §),
+vilket det gör i XML-exporten (`VersionsnummerForKassaregistret`).
+
+**Fältet behålls med flit.** Att ta bort `program_version` vore fel: det
+dokumenterar vilken version som var i drift när kvittot framställdes och
+behövs för spårbarheten (4 kap. 3 §). Det syns i kvittots formulär under
+Kontrollenhet, inte i utskriften.
+
+**Verifiering.** `test_kvittoutskrift.test_receipt_template_hides_program_version`
+— `Programversion` och versionsnumret förekommer inte i den renderade mallen.
+`test_receipt_stamps_program_version` och
+`test_receipt_keeps_its_program_version` gäller oförändrat för fältet.
+
+**Kvarstår.** PRD-krav 2.28 är formulerat som att versionsnumret skrivs i
+kvittots sidfot. Det uppfylls inte längre — kravet bör omformuleras till att
+versionen sparas på kvittot och redovisas i exportens systemblock.
 
 ### 18.0.1.10.0 — 2026-12-23
 

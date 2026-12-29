@@ -120,7 +120,7 @@ Returkod `0` = samtliga tester godkända.
 | 59 | QWeb-mallen renderar markeringstexterna | 7:1 | `test_kvittoutskrift.test_receipt_template_renders_markings` | Godkänd |
 | 60 | Kvittot stämplar programversionen vid framställning | 4:3 | `test_kvittoutskrift.test_receipt_stamps_program_version` | Godkänd |
 | 61 | Kvittot behåller sin programversion | 4:3 | `test_kvittoutskrift.test_receipt_keeps_its_program_version` | Godkänd |
-| 62 | Programversionen syns i sidfoten | 4:3 | `test_kvittoutskrift.test_receipt_template_renders_program_version` | Godkänd |
+| 62 | Programversionen syns INTE i sidfoten | 4:3 | `test_kvittoutskrift.test_receipt_template_hides_program_version` | Godkänd |
 
 ### 2.6 Spärrar mot otillåtna funktioner (6 kap.)
 

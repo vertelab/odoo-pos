@@ -415,16 +415,21 @@ class TestKvittoutskrift(TransactionCase):
         with self.assertRaises(UserError):
             receipt.program_version = '18.0.0.0.0'
 
-    def test_receipt_template_renders_program_version(self):
-        """Programversionen syns i kvittots sidfot."""
+    def test_receipt_template_hides_program_version(self):
+        """Programversionen står INTE på kvittot.
+
+        Versionsnumret hör inte till de obligatoriska uppgifterna a–m
+        (7 kap. 1 §). Det sparas på kvittoposten men läses i klartext i
+        XML-exporten (4 kap. 4 §).
+        """
         session = self._open_session()
         receipt = self._pay(self._make_order(session, [(self.goods, 1)]))
         html = self.env['ir.actions.report']._render_qweb_html(
             'pos_kassaregister_se.report_pos_receipt', receipt.ids)[0].decode()
-        self.assertIn('Programversion', html,
-                      "Programversionsraden saknas i sidfoten")
-        self.assertIn(receipt.program_version, html,
-                      "Programversionen syns inte på kvittot")
+        self.assertNotIn('Programversion', html,
+                         "Programversionsraden ska inte stå i sidfoten")
+        self.assertNotIn(receipt.program_version, html,
+                         "Programversionen ska inte synas på kvittot")
 
     # ------------------------------------------------------------------
     # Immutability
