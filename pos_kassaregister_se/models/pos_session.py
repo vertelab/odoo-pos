@@ -26,6 +26,20 @@ class PosSession(models.Model):
              "och ingår inte i Z-dagrapporten (4 kap. 11 § SKVFS 2021:17).",
     )
 
+    @api.model
+    def _load_pos_data_models(self, config_id):
+        """Add the registration unit to the models loaded into the client.
+
+        The model designation on the receipt (4 kap. 6 § SKVFS 2021:17)
+        comes from the registration unit attached to the POS configuration.
+        The client reaches it through pos.config.registration_unit_id, so the
+        unit itself must be loaded as well.
+        """
+        models = super()._load_pos_data_models(config_id)
+        if 'pos.registration.unit' not in models:
+            models = list(models) + ['pos.registration.unit']
+        return models
+
     def _journal(self, event_type, **kwargs):
         """Write a journal entry for this session, if a unit is configured."""
         self.ensure_one()

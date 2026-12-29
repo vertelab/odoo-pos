@@ -23,10 +23,46 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.10.0 | 2026-12-23 | Kvittots sidfot: programversionen återinförd som sparat fält på kvittot | Ja | *väntar* |
 | 18.0.1.11.0 | 2026-12-28 | Kvittots sidfot: programversionsraden borttagen igen — versionen sparas på kvittot men står inte i sidfoten | Ja | *väntar* |
 | 18.0.1.12.0 | 2026-12-29 | Betalningsmedlets namn kopieras in på svenska på kvittot | Ja | *väntar* |
+| 18.0.1.13.0 | 2026-12-29 | Kassans skärmkvitto: modellbeteckning i foten, "Powered by Odoo" borttagen | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.13.0 — 2026-12-29
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §).
+
+**Vad som ändrades.** Point of Sale-klientens skärmkvitto (Odoos
+standardmall `point_of_sale.OrderReceipt`) fick två rättelser:
+
+1. **Modellbeteckningen** läggs sist på kvittot (`Odoo POS SE`, 4 kap. 6 §
+   SKVFS 2021:17). Den läses från registreringsenheten via
+   `pos.config.registration_unit_id`.
+2. **"Powered by Odoo"** togs bort. Det är ingen kvittouppgift.
+
+För att klienten ska kunna läsa modellbeteckningen:
+
+- `pos.registration.unit` ärver nu `pos.load.mixin` och har
+  `_load_pos_data_fields` (id, name, model_designation, serial_number) och
+  `_load_pos_data_domain` (bara den egna konfigurationens enhet).
+- `pos.session._load_pos_data_models` lägger till `pos.registration.unit`.
+- `pos_order.js` lägger `modelDesignation` i `export_for_printing()`.
+
+**Varför.** Skärmkvittot är det kvittot kassören ser och skriver ut. Utan
+modellbeteckning saknar det en obligatorisk uppgift, och en
+leverantörslogotyp ("Powered by Odoo") hör inte på ett kassakvitto.
+
+**Verifiering.** Mallen och JS:en är inlästa i klientens asset-bundle.
+Visuell verifiering görs i kassan (kräver att en ny session öppnas).
+
+**Kvarstår.** Skärmkvittot är fortfarande Odoos standardmall i övrigt — den
+saknar kontrollkod, kontrollenhetens tillverkningsnummer och
+betalnings-/momsdetaljer i den form 7 kap. 1 § kräver. Det fullständiga
+kassakvittot är QWeb-rapporten `pos_kassaregister_se.report_pos_receipt`
+(server-side PDF). Att ersätta skärmkvittot med det fullständiga kvittot är
+en större ändring som bör göras när kassaterminalen är vald (se
+`prd54-avvikelser.md` avsnitt 3.5).
 
 ### 18.0.1.12.0 — 2026-12-29
 

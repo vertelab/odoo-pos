@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!--
+        The Point of Sale screen receipt is Odoo's standard template. A
+        Swedish cash register receipt must carry the model designation
+        (4 kap. 6 § SKVFS 2021:17), and it must not carry a third party's
+        branding — "Powered by Odoo" is not a receipt field.
+
+        The model designation comes from the registration unit, which the
+        POS client receives as pos.config.registration_unit_id (the unit's
+        model_designation is added to that record by
+        pos.registration.unit._load_pos_data_fields).
+    -->
+    <t t-name="pos_kassaregister_se.OrderReceipt"
+       t-inherit="point_of_sale.OrderReceipt"
+       t-inherit-mode="extension">
+
+        <!-- "Powered by Odoo" is not a cash register receipt field. -->
+        <xpath expr="//div[hasclass('pos-receipt-order-data')]/p[text()='Powered by Odoo']"
+               position="replace"/>
+
+        <!-- Model designation last on the receipt. -->
+        <xpath expr="//div[hasclass('pos-receipt-order-data')]" position="after">
+            <div t-if="props.data.modelDesignation"
+                 class="pos-receipt-center-align kassaregister-model">
+                <t t-out="props.data.modelDesignation"/>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

@@ -24,6 +24,7 @@ class PosRegistrationUnit(models.Model):
     """
 
     _name = 'pos.registration.unit'
+    _inherit = ['pos.load.mixin']
     _description = 'Cash Register Registration Unit'
     _order = 'name'
 
@@ -257,3 +258,21 @@ class PosRegistrationUnit(models.Model):
                 'sticky': False,
             },
         }
+
+    # ------------------------------------------------------------------
+    # Point of Sale client data
+    # ------------------------------------------------------------------
+    @api.model
+    def _load_pos_data_domain(self, data):
+        """Load only the registration unit of the POS configuration."""
+        config_id = data['pos.config']['data'][0]['id']
+        return [('config_id', '=', config_id)]
+
+    @api.model
+    def _load_pos_data_fields(self, config_id):
+        """Fields the POS client needs from the registration unit.
+
+        The model designation goes on the receipt (4 kap. 6 § SKVFS
+        2021:17), so the client must be able to read it.
+        """
+        return ['id', 'name', 'model_designation', 'serial_number']
