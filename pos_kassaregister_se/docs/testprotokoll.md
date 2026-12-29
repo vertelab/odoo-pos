@@ -121,80 +121,81 @@ Returkod `0` = samtliga tester godkända.
 | 60 | Kvittot stämplar programversionen vid framställning | 4:3 | `test_kvittoutskrift.test_receipt_stamps_program_version` | Godkänd |
 | 61 | Kvittot behåller sin programversion | 4:3 | `test_kvittoutskrift.test_receipt_keeps_its_program_version` | Godkänd |
 | 62 | Programversionen syns INTE i sidfoten | 4:3 | `test_kvittoutskrift.test_receipt_template_hides_program_version` | Godkänd |
+| 63 | Betalningsmedlets namn skrivs på svenska på kvittot | 7:1 | `test_kvittoutskrift.test_payment_name_is_taken_in_swedish` | Godkänd |
 
 ### 2.6 Spärrar mot otillåtna funktioner (6 kap.)
 
 | # | Testpunkt | Krav | Testmetod | Resultat |
 |---|---|---|---|---|
-| 63 | Betald order kan inte ändras | 6:1 | `test_otillatna_funktioner.test_paid_order_cannot_be_modified` | Godkänd |
-| 64 | Avslutad order kan inte ändras | 6:1 | `test_otillatna_funktioner.test_done_order_cannot_be_modified` | Godkänd |
-| 65 | Artikelbenämningen låses efter betalning | 6:4 | `test_otillatna_funktioner.test_order_line_name_locked_after_payment` | Godkänd |
-| 66 | Betald order kan inte raderas | 6:1 | `test_otillatna_funktioner.test_paid_order_cannot_be_deleted` | Godkänd |
-| 67 | Utkast kan inte raderas när registret är aktivt | 6:1 | `test_otillatna_funktioner.test_draft_order_cannot_be_deleted_when_register_active` | Godkänd |
-| 68 | Ingen betald order när kvittoproduktionen fallerar | 6:1 | `test_otillatna_funktioner.test_no_paid_order_when_receipt_production_fails` | Godkänd |
-| 69 | Tredje utskriften nekas | 6:1 | `test_otillatna_funktioner.test_third_print_is_refused` | Godkänd |
-| 70 | action_print_receipt nekar tredje utskriften | 6:1 | `test_otillatna_funktioner.test_action_print_receipt_refuses_third_print` | Godkänd |
-| 71 | Artikelbenämningen kan inte ersättas med fritext | 6:4 | `test_otillatna_funktioner.test_article_name_cannot_be_replaced_with_free_text` | Godkänd |
-| 72 | Artikelbenämningen motsvarar produkten | 6:4 | `test_otillatna_funktioner.test_article_name_equals_product_name` | Godkänd |
-| 73 | Markeringstexterna är dubbelt så stora som beloppet | 7:1 | `test_otillatna_funktioner.test_marking_texts_are_twice_the_amount_size` | Godkänd |
-| 74 | Övningsläget påverkar inte Z-rapporten | 7:1 | `test_otillatna_funktioner.test_training_mode_does_not_affect_z_report` | Godkänd |
-| 75 | Övningsläget loggas i journalminnet | 7:1 | `test_otillatna_funktioner.test_training_mode_is_logged_in_journal_memory` | Godkänd |
-| 76 | Övningskvittot förbrukar inget löpnummer | 7:1 | `test_otillatna_funktioner.test_training_receipt_consumes_no_number` | Godkänd |
+| 64 | Betald order kan inte ändras | 6:1 | `test_otillatna_funktioner.test_paid_order_cannot_be_modified` | Godkänd |
+| 65 | Avslutad order kan inte ändras | 6:1 | `test_otillatna_funktioner.test_done_order_cannot_be_modified` | Godkänd |
+| 66 | Artikelbenämningen låses efter betalning | 6:4 | `test_otillatna_funktioner.test_order_line_name_locked_after_payment` | Godkänd |
+| 67 | Betald order kan inte raderas | 6:1 | `test_otillatna_funktioner.test_paid_order_cannot_be_deleted` | Godkänd |
+| 68 | Utkast kan inte raderas när registret är aktivt | 6:1 | `test_otillatna_funktioner.test_draft_order_cannot_be_deleted_when_register_active` | Godkänd |
+| 69 | Ingen betald order när kvittoproduktionen fallerar | 6:1 | `test_otillatna_funktioner.test_no_paid_order_when_receipt_production_fails` | Godkänd |
+| 70 | Tredje utskriften nekas | 6:1 | `test_otillatna_funktioner.test_third_print_is_refused` | Godkänd |
+| 71 | action_print_receipt nekar tredje utskriften | 6:1 | `test_otillatna_funktioner.test_action_print_receipt_refuses_third_print` | Godkänd |
+| 72 | Artikelbenämningen kan inte ersättas med fritext | 6:4 | `test_otillatna_funktioner.test_article_name_cannot_be_replaced_with_free_text` | Godkänd |
+| 73 | Artikelbenämningen motsvarar produkten | 6:4 | `test_otillatna_funktioner.test_article_name_equals_product_name` | Godkänd |
+| 74 | Markeringstexterna är dubbelt så stora som beloppet | 7:1 | `test_otillatna_funktioner.test_marking_texts_are_twice_the_amount_size` | Godkänd |
+| 75 | Övningsläget påverkar inte Z-rapporten | 7:1 | `test_otillatna_funktioner.test_training_mode_does_not_affect_z_report` | Godkänd |
+| 76 | Övningsläget loggas i journalminnet | 7:1 | `test_otillatna_funktioner.test_training_mode_is_logged_in_journal_memory` | Godkänd |
+| 77 | Övningskvittot förbrukar inget löpnummer | 7:1 | `test_otillatna_funktioner.test_training_receipt_consumes_no_number` | Godkänd |
 
 ### 2.1 Registreringsenhet (7 kap. 1 §)
 
 | # | Testpunkt | Krav | Testmetod | Resultat |
 |---|---|---|---|---|
-| 77 | En registreringsenhet skapas per kassa | 7:1 | `test_registration_unit.test_t1_unit_created_per_config` | Godkänd |
-| 78 | Enheten har en egen löpnummerserie | 4:10 | `test_registration_unit.test_t1_unit_has_sequence` | Godkänd |
-| 79 | Modellbeteckningen måste innehålla "SE" | 7:1 | `test_registration_unit.test_t2_model_designation_requires_se` | Godkänd |
-| 80 | Modellbeteckning med "SE" godtas | 7:1 | `test_registration_unit.test_t2_model_designation_se_accepted` | Godkänd |
-| 81 | Modellbeteckningen är skiftlägesoberoende | 7:1 | `test_registration_unit.test_t2_model_designation_case_insensitive` | Godkänd |
-| 82 | Separata serier per enhet | 7:3 | `test_registration_unit.test_t6_separate_series_per_unit` | Godkänd |
-| 83 | Session nekas utan fullständig enhet | 7:1 | `test_registration_unit.test_session_blocked_without_complete_unit` | Godkänd |
+| 78 | En registreringsenhet skapas per kassa | 7:1 | `test_registration_unit.test_t1_unit_created_per_config` | Godkänd |
+| 79 | Enheten har en egen löpnummerserie | 4:10 | `test_registration_unit.test_t1_unit_has_sequence` | Godkänd |
+| 80 | Modellbeteckningen måste innehålla "SE" | 7:1 | `test_registration_unit.test_t2_model_designation_requires_se` | Godkänd |
+| 81 | Modellbeteckning med "SE" godtas | 7:1 | `test_registration_unit.test_t2_model_designation_se_accepted` | Godkänd |
+| 82 | Modellbeteckningen är skiftlägesoberoende | 7:1 | `test_registration_unit.test_t2_model_designation_case_insensitive` | Godkänd |
+| 83 | Separata serier per enhet | 7:3 | `test_registration_unit.test_t6_separate_series_per_unit` | Godkänd |
+| 84 | Session nekas utan fullständig enhet | 7:1 | `test_registration_unit.test_session_blocked_without_complete_unit` | Godkänd |
 
 ### 2.7 XML-export (SKVFS 2021:16)
 
 | # | Testpunkt | Krav | Testmetod | Resultat |
 |---|---|---|---|---|
-| 84 | Exporten innehåller de inledande elementen | 4 kap. | `test_xml_export.test_header_elements_present` | Godkänd |
-| 85 | Företagsblocket bär namn, orgnummer och adress | 5 kap. | `test_xml_export.test_company_block` | Godkänd |
-| 86 | Export utan organisationsnummer nekas | 5 kap. | `test_xml_export.test_company_without_org_number_is_refused` | Godkänd |
-| 87 | Kassaregistersystemet bär modell, version och kontrollenhet | 5 kap. | `test_xml_export.test_system_block` | Godkänd |
-| 88 | Export utan kontrollenhet nekas | 5 kap. | `test_xml_export.test_export_without_control_unit_is_refused` | Godkänd |
-| 89 | En post per journalpost | 6 kap. | `test_xml_export.test_one_element_per_entry` | Godkänd |
-| 90 | Händelseelementet heter som händelsetypen | 6–36 kap. | `test_xml_export.test_event_element_named_after_event_type` | Godkänd |
-| 91 | Flagg-händelser bär token "JA" | 6–36 kap. | `test_xml_export.test_flag_events_carry_ja` | Godkänd |
-| 92 | Kvittot exporteras med belopp | 12 kap. | `test_xml_export.test_receipt_event_carries_amounts` | Godkänd |
-| 93 | Tom period ger fil med enbart huvud | 4 kap. | `test_xml_export.test_empty_period_exports_header_only` | Godkänd |
-| 94 | Period över månadsskifte | 4 kap. | `test_xml_export.test_period_across_month_boundary` | Godkänd |
-| 95 | Poster utanför perioden utesluts | 4 kap. | `test_xml_export.test_period_excludes_entries_outside_range` | Godkänd |
-| 96 | Två enheter i en export | 4 kap. | `test_xml_export.test_two_units_in_one_export` | Godkänd |
-| 97 | Giltig export validerar mot XSD | 4 kap. | `test_xml_export.test_valid_export_passes_validation` | Godkänd |
-| 98 | Ogiltig fil avvisas | 4 kap. | `test_xml_export.test_invalid_xml_is_rejected` | Godkänd |
-| 99 | export() levererar inte ogiltig fil | 4 kap. | `test_xml_export.test_export_method_does_not_return_invalid_file` | Godkänd |
-| 100 | Belopp räknas om till SEK | 4 kap. | `test_xml_export.test_amounts_are_in_sek` | Godkänd |
-| 101 | SEK-belopp räknas inte om | 4 kap. | `test_xml_export.test_amounts_in_sek_are_unchanged` | Godkänd |
-| 102 | Upprepad export ger identiskt innehåll | 4 kap. | `test_xml_export.test_repeated_export_is_identical` | Godkänd |
-| 103 | Exporten loggas i journalminnet | 4:10 | `test_xml_export.test_export_is_logged_in_journal` | Godkänd |
-| 104 | Exportloggen bär period, enheter och användare | 4:10 | `test_xml_export.test_export_log_records_period_and_units` | Godkänd |
-| 105 | Startdatum efter slutdatum nekas | 4 kap. | `test_xml_export.test_start_after_end_is_refused` | Godkänd |
+| 85 | Exporten innehåller de inledande elementen | 4 kap. | `test_xml_export.test_header_elements_present` | Godkänd |
+| 86 | Företagsblocket bär namn, orgnummer och adress | 5 kap. | `test_xml_export.test_company_block` | Godkänd |
+| 87 | Export utan organisationsnummer nekas | 5 kap. | `test_xml_export.test_company_without_org_number_is_refused` | Godkänd |
+| 88 | Kassaregistersystemet bär modell, version och kontrollenhet | 5 kap. | `test_xml_export.test_system_block` | Godkänd |
+| 89 | Export utan kontrollenhet nekas | 5 kap. | `test_xml_export.test_export_without_control_unit_is_refused` | Godkänd |
+| 90 | En post per journalpost | 6 kap. | `test_xml_export.test_one_element_per_entry` | Godkänd |
+| 91 | Händelseelementet heter som händelsetypen | 6–36 kap. | `test_xml_export.test_event_element_named_after_event_type` | Godkänd |
+| 92 | Flagg-händelser bär token "JA" | 6–36 kap. | `test_xml_export.test_flag_events_carry_ja` | Godkänd |
+| 93 | Kvittot exporteras med belopp | 12 kap. | `test_xml_export.test_receipt_event_carries_amounts` | Godkänd |
+| 94 | Tom period ger fil med enbart huvud | 4 kap. | `test_xml_export.test_empty_period_exports_header_only` | Godkänd |
+| 95 | Period över månadsskifte | 4 kap. | `test_xml_export.test_period_across_month_boundary` | Godkänd |
+| 96 | Poster utanför perioden utesluts | 4 kap. | `test_xml_export.test_period_excludes_entries_outside_range` | Godkänd |
+| 97 | Två enheter i en export | 4 kap. | `test_xml_export.test_two_units_in_one_export` | Godkänd |
+| 98 | Giltig export validerar mot XSD | 4 kap. | `test_xml_export.test_valid_export_passes_validation` | Godkänd |
+| 99 | Ogiltig fil avvisas | 4 kap. | `test_xml_export.test_invalid_xml_is_rejected` | Godkänd |
+| 100 | export() levererar inte ogiltig fil | 4 kap. | `test_xml_export.test_export_method_does_not_return_invalid_file` | Godkänd |
+| 101 | Belopp räknas om till SEK | 4 kap. | `test_xml_export.test_amounts_are_in_sek` | Godkänd |
+| 102 | SEK-belopp räknas inte om | 4 kap. | `test_xml_export.test_amounts_in_sek_are_unchanged` | Godkänd |
+| 103 | Upprepad export ger identiskt innehåll | 4 kap. | `test_xml_export.test_repeated_export_is_identical` | Godkänd |
+| 104 | Exporten loggas i journalminnet | 4:10 | `test_xml_export.test_export_is_logged_in_journal` | Godkänd |
+| 105 | Exportloggen bär period, enheter och användare | 4:10 | `test_xml_export.test_export_log_records_period_and_units` | Godkänd |
+| 106 | Startdatum efter slutdatum nekas | 4 kap. | `test_xml_export.test_start_after_end_is_refused` | Godkänd |
 
 ### 2.8 Kontrollenhetsbrygga (`pos_kassaregister_se_blackbox`)
 
 | # | Testpunkt | Krav | Testmetod | Resultat |
 |---|---|---|---|---|
-| 106 | Kontraktet finns i kärnmodulen | 7:1 | `test_blackbox.test_contract_method_exists` | Godkänd |
-| 107 | Kvittodatat bär det enheten behöver | 7:1 | `test_blackbox.test_receipt_data_carries_what_the_unit_needs` | Godkänd |
-| 108 | Bryggan implementerar kontraktet | 7:1 | `test_blackbox.test_bridge_overrides_the_contract` | Godkänd |
-| 109 | En kontrollkod returneras | 7:1 | `test_blackbox.test_control_code_is_returned` | Godkänd |
-| 110 | Samma kvitto ger samma kod | 7:1 | `test_blackbox.test_control_code_is_deterministic` | Godkänd |
-| 111 | Olika kvitton ger olika koder | 7:1 | `test_blackbox.test_different_receipts_get_different_codes` | Godkänd |
-| 112 | Koden sparas på kvittot | 7:1 | `test_blackbox.test_signing_stores_the_code_on_the_receipt` | Godkänd |
-| 113 | Utan tillverkningsnummer nekas signering | 7:1 | `test_blackbox.test_missing_control_unit_serial_is_refused` | Godkänd |
-| 114 | Tyst enhet nekar kvittot | 7:1 | `test_blackbox.test_silent_unit_is_refused` | Godkänd |
-| 115 | Session nekas utan kontrollenhet | 4:9 | `test_blackbox.test_session_refused_without_control_unit` | Godkänd |
-| 116 | Session tillåts med kontrollenhet | 4:9 | `test_blackbox.test_session_allowed_with_control_unit` | Godkänd |
+| 107 | Kontraktet finns i kärnmodulen | 7:1 | `test_blackbox.test_contract_method_exists` | Godkänd |
+| 108 | Kvittodatat bär det enheten behöver | 7:1 | `test_blackbox.test_receipt_data_carries_what_the_unit_needs` | Godkänd |
+| 109 | Bryggan implementerar kontraktet | 7:1 | `test_blackbox.test_bridge_overrides_the_contract` | Godkänd |
+| 110 | En kontrollkod returneras | 7:1 | `test_blackbox.test_control_code_is_returned` | Godkänd |
+| 111 | Samma kvitto ger samma kod | 7:1 | `test_blackbox.test_control_code_is_deterministic` | Godkänd |
+| 112 | Olika kvitton ger olika koder | 7:1 | `test_blackbox.test_different_receipts_get_different_codes` | Godkänd |
+| 113 | Koden sparas på kvittot | 7:1 | `test_blackbox.test_signing_stores_the_code_on_the_receipt` | Godkänd |
+| 114 | Utan tillverkningsnummer nekas signering | 7:1 | `test_blackbox.test_missing_control_unit_serial_is_refused` | Godkänd |
+| 115 | Tyst enhet nekar kvittot | 7:1 | `test_blackbox.test_silent_unit_is_refused` | Godkänd |
+| 116 | Session nekas utan kontrollenhet | 4:9 | `test_blackbox.test_session_refused_without_control_unit` | Godkänd |
+| 117 | Session tillåts med kontrollenhet | 4:9 | `test_blackbox.test_session_allowed_with_control_unit` | Godkänd |
 
 **Verifierat utöver testsviten:** en betald order ger en `Kassakvitto`-post i
 journalminnet som bär kontrollkoden, och hash-kedjan håller efteråt.

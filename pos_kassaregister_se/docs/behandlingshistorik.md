@@ -22,10 +22,39 @@ Varje version som tillhandahålls dokumenteras här med bedömningen om
 | 18.0.1.9.0 | 2026-12-23 | Kvittovy, Kvitton-meny och utskriftsknapp på ordern saknades helt | Nej | — |
 | 18.0.1.10.0 | 2026-12-23 | Kvittots sidfot: programversionen återinförd som sparat fält på kvittot | Ja | *väntar* |
 | 18.0.1.11.0 | 2026-12-28 | Kvittots sidfot: programversionsraden borttagen igen — versionen sparas på kvittot men står inte i sidfoten | Ja | *väntar* |
+| 18.0.1.12.0 | 2026-12-29 | Betalningsmedlets namn kopieras in på svenska på kvittot | Ja | *väntar* |
 
 ---
 
 ## Detaljer per version
+
+### 18.0.1.12.0 — 2026-12-29
+
+**Reglerad:** Ja — kvittots innehåll (7 kap. 1 §).
+
+**Vad som ändrades.** `_create_lines()` kopierar betalningsmedlets namn med
+`with_context(lang='sv_SE')` i stället för i användarens språk:
+
+```python
+'name': payment.payment_method_id.with_context(lang='sv_SE').name,
+```
+
+**Varför.** Kvittot är en svensk rättslig handling. Namnet som kopieras in i
+`pos.receipt.payment.line.name` kan aldrig ändras efteråt (6 kap. 1 §) — en
+användare med engelskt gränssnitt skulle därför låsa in "Cash" i ett svenskt
+kvitto för alltid. Fältet är dessutom `translate=False` på kvittoraden, så
+namnet fryses vid framställningen oavsett vilket språk kvittot läses i.
+
+Detta var orsaken till att kvittona visade "Cash" i stället för "Kontant":
+de tre betalningsmetoderna i databasen var egenskapade utan xmlid, så
+Odoo-kärnans översättning av `point_of_sale.cash_payment_method_furniture`
+nådde dem aldrig. Deras namn har nu svensk text (Kontant, Kort, Kundkonto).
+
+**Verifiering.** `test_kvittoutskrift.test_payment_name_is_taken_in_swedish` —
+kvittot får "Kontant" även när det framställs i ett engelskt kontext.
+
+**Kvarstår.** Redan framställda kvitton (t.ex. löpnr 17) behåller "Cash" —
+de är rättsliga handlingar och får inte ändras. Nya kvitton får svensk text.
 
 ### 18.0.1.11.0 — 2026-12-28
 

@@ -468,10 +468,16 @@ class PosReceipt(models.Model):
                 'amount': amount,
             })
 
+        # The receipt is a Swedish legal document. The payment method name is
+        # copied into it and can never be changed afterwards, so it must be
+        # read in Swedish regardless of the language the cashier is logged in
+        # with (a user with an English UI would otherwise freeze "Cash" into
+        # a Swedish receipt).
         for payment in order.payment_ids:
             PayLine.create({
                 'receipt_id': self.id,
-                'name': payment.payment_method_id.name,
+                'name': payment.payment_method_id.with_context(
+                    lang='sv_SE').name,
                 'amount': payment.amount,
             })
 

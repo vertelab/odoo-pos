@@ -386,6 +386,25 @@ class TestKvittoutskrift(TransactionCase):
         self.assertIn('SE', self.unit.model_designation.upper(),
                       "Modellbeteckningen ska innehålla 'SE'")
 
+    def test_payment_name_is_taken_in_swedish(self):
+        """Betalningsmedlets namn kopieras in på svenska.
+
+        Kvittot är en svensk rättslig handling och namnet kan aldrig ändras
+        efteråt. En användare med engelskt gränssnitt skulle annars låsa in
+        "Cash" i ett svenskt kvitto.
+        """
+        self.cash.update_field_translations('name', {'sv_SE': 'Kontant'})
+        self.cash.update_field_translations('name', {'en_US': 'Cash'})
+
+        session = self._open_session()
+        order = self._make_order(session, [(self.goods, 1)])
+        receipt = self.env['pos.receipt'].with_context(lang='en_US')._produce(
+            order)
+
+        self.assertEqual(
+            receipt.payment_line_ids[0].name, 'Kontant',
+            "Betalningsmedlet ska skrivas på svenska på kvittot")
+
     def test_receipt_stamps_program_version(self):
         """Programversionen sparas på kvittot när det framställs."""
         session = self._open_session()
