@@ -363,7 +363,11 @@ class PosReceipt(models.Model):
             ))
 
         if kind in ('sale', 'return'):
-            sequence = int(unit.receipt_sequence_id.next_by_id())
+            # The order decides which number it takes: an integration that
+            # must quote the kassakvitto number to an external control unit
+            # before the sale is validated (pos_greengate_online) has already
+            # reserved it there (pos.order._kassaregister_take_receipt_sequence).
+            sequence = int(order._kassaregister_take_receipt_sequence())
             copy_of = False
         elif kind == 'copy':
             original = self.search([

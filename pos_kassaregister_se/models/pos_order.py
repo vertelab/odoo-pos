@@ -10,7 +10,7 @@
 #    License, or (at your option) any later version.
 #
 ##############################################################################
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -34,6 +34,47 @@ class PosOrder(models.Model):
         return self.env['pos.journal.entry']._log_event(
             event_type, session=self.session_id, order=self, unit=unit,
             **kwargs)
+
+    @api.model
+    def _kassaregister_peek_receipt_sequence(self, config, session=None):
+        """The number the next kassakvitto will get — without consuming it.
+
+        An integration that must quote the kassakvitto number before the sale
+        is validated (``pos_greengate_online`` sends it as GreenGate's
+        ``ReceiptId``) reads it here. Nothing is consumed, so an aborted sale
+        cannot leave a gap in the unbroken series (7 kap. 1 § SKVFS 2021:17).
+
+        Returns 0 when the sale will not carry a number: no registration
+        unit, or a session in training mode (training mode is a state of the
+        session, and training receipts never consume a number).
+        """
+        unit = config.registration_unit_id
+        if not unit or not unit.receipt_sequence_id:
+            return 0
+        if session is not None and session.is_training:
+            return 0
+        sequence = unit.receipt_sequence_id
+        # no_gap keeps the counter in number_next; make sure the value is the
+        # committed one and not a stale cache copy.
+        sequence.flush_recordset(['number_next'])
+        sequence.invalidate_recordset(['number_next'])
+        return int(sequence.number_next or 0)
+
+    def _kassaregister_take_receipt_sequence(self):
+        """Consume and return the kassakvitto number for this sale.
+
+        An integration that has to agree on the number (``pos_greengate_online``
+        quotes it as GreenGate's ``ReceiptId``) hooks in through
+        ``_kassaregister_receipt_sequence_taken``, reached via ``super()`` —
+        this module sits before the integration in the MRO, so an override
+        would otherwise be shadowed.
+        """
+        self.ensure_one()
+        unit = self.session_id.config_id.registration_unit_id
+        number = int(unit.receipt_sequence_id.next_by_id())
+        hook = getattr(
+            super(), '_kassaregister_receipt_sequence_taken', None)
+        return hook(number) if hook else number
 
     def action_pos_order_paid(self):
         """Produce the receipt when the order is paid.

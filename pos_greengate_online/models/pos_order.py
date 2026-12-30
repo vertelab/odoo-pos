@@ -52,9 +52,30 @@ class PosOrder(models.Model):
 
     def action_pos_order_paid(self):
         res = super().action_pos_order_paid()
-        if self.state == "paid" and not self.green_gate_signature:
-            self._greengate_register_receipt()
+        for order in self:
+            order._greengate_link_signature()
         return res
+
+    def _greengate_link_signature(self):
+        """Link the pre-validated signature to this order.
+
+        The signature is requested from the frontend before validation and
+        kept on the API log under the order's uuid. The link has to be made
+        whether or not the frontend copied the signature into the order
+        payload — the frontend does copy it, so the old
+        ``if not self.green_gate_signature`` guard made this dead code and
+        left every log row orphaned (no pos_order_id, no ReceiptId on the
+        order).
+        """
+        self.ensure_one()
+        if not self.config_id.use_greengate:
+            return False
+        if self._greengate_adopt_signature():
+            return True
+        if not self.green_gate_signature and not self.greengate_log_ids:
+            self._greengate_register_receipt()
+            return True
+        return False
 
     @api.model
     def _greengate_vat_snapshot(self, order_vals):
@@ -111,7 +132,7 @@ class PosOrder(models.Model):
         ], order='id desc', limit=1)
 
         if not log:
-            receipt_id = self._greengate_next_receipt_id(cfg)
+            receipt_id = self._greengate_preferred_receipt_id(cfg, session)
             log = self._greengate_send(
                 cfg,
                 {
@@ -150,12 +171,15 @@ class PosOrder(models.Model):
         if not log:
             return False
         log.sudo().write({'pos_order_id': self.id})
+        vals = {}
         if not self.green_gate_signature:
-            self.sudo().write({
-                'green_gate_signature': log.green_gate_signature,
-                'unit_id': log.unit_id or self.unit_id,
-                'greengate_receipt_id': log.greengate_receipt_id or self.greengate_receipt_id,
-            })
+            vals['green_gate_signature'] = log.green_gate_signature
+        if log.unit_id and not self.unit_id:
+            vals['unit_id'] = log.unit_id
+        if log.greengate_receipt_id and not self.greengate_receipt_id:
+            vals['greengate_receipt_id'] = log.greengate_receipt_id
+        if vals:
+            self.sudo().write(vals)
         return True
 
     def action_view_green_gate_api_log(self):
@@ -168,6 +192,27 @@ class PosOrder(models.Model):
             "context": {"search_default_pos_order_id": self.id},
             "domain": [("pos_order_id", "=", self.id)],
         }
+
+    @api.model
+    def _greengate_preferred_receipt_id(self, cfg, session=None):
+        """The ReceiptId to quote to GreenGate for a receipt about to be made.
+
+        When a Swedish cash register module is installed it owns the receipt
+        numbering (an unbroken series, 7 kap. 1 § SKVFS 2021:17) and GreenGate
+        must be told *that* number: ReceiptId == kassakvitto number. The cash
+        register fills in ``_kassaregister_peek_receipt_sequence``; it only
+        reads the next number, nothing is consumed, so an abandoned draft
+        cannot leave a gap in the legal series.
+
+        Without the cash register hook (installs that use this module on its
+        own) the config counter is used, as before.
+        """
+        peek = getattr(self, '_kassaregister_peek_receipt_sequence', None)
+        if peek:
+            number = peek(cfg, session)
+            if number:
+                return number
+        return self._greengate_next_receipt_id(cfg)
 
     @api.model
     def _greengate_next_receipt_id(self, cfg):
@@ -208,7 +253,8 @@ class PosOrder(models.Model):
         self.ensure_one()
         if self.greengate_receipt_id:
             return self.greengate_receipt_id
-        next_id = self._greengate_next_receipt_id(self.config_id)
+        next_id = self._greengate_preferred_receipt_id(
+            self.config_id, self.session_id)
         self.greengate_receipt_id = next_id
         return next_id
 
@@ -293,3 +339,43 @@ class PosOrder(models.Model):
     def action_greengate_register_receipt(self):
         self.ensure_one()
         self._greengate_register_receipt()
+
+    # ------------------------------------------------------------------
+    # Receipt numbering shared with pos_kassaregister_se
+    # ------------------------------------------------------------------
+    def _kassaregister_receipt_sequence_taken(self, number):
+        """Make GreenGate agree on the kassakvitto number the sale just took.
+
+        Called from ``pos_kassaregister_se._kassaregister_take_receipt_sequence``
+        through ``super()`` (this module sits later in the MRO, so an override
+        of ``_kassaregister_take_receipt_sequence`` would be shadowed).
+
+        The cash register owns the series (unbroken, 7 kap. 1 § SKVFS
+        2021:17), so its number wins. GreenGate was quoted the number that was
+        next when the order was signed; if the series has moved since (a
+        parallel draft took it first, or the signed draft was abandoned) the
+        sale must still carry a receipt whose ReceiptId matches its number.
+        """
+        self.ensure_one()
+        if self.config_id.use_greengate:
+            self._greengate_align_receipt_id(number)
+        return number
+
+    def _greengate_align_receipt_id(self, number):
+        """Tell GreenGate which number the sale actually takes."""
+        self.ensure_one()
+        if self.greengate_receipt_id == number and self.green_gate_signature:
+            return True
+        log = self._greengate_send(
+            self.config_id,
+            {'pos_order_id': self.id},
+            number,
+            first_is_new_session=not self.greengate_log_ids,
+        )
+        vals = {'greengate_receipt_id': number}
+        if log.green_gate_signature:
+            vals['green_gate_signature'] = log.green_gate_signature
+        if log.unit_id and not self.unit_id:
+            vals['unit_id'] = log.unit_id
+        self.sudo().write(vals)
+        return True
