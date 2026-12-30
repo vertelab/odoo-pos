@@ -1,0 +1,1929 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_kassaregister_se
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 10:22+0000\n"
+"PO-Revision-Date: 2026-12-30 10:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid "%s %% moms"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,print_report_name:pos_kassaregister_se.action_report_pos_receipt
+msgid "'Kassakvitto %s-%s' % (object.register_name, object.sequence)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,print_report_name:pos_kassaregister_se.action_report_pos_report_x
+msgid "'X-dagrapport %s' % (object.unit_id.name)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,print_report_name:pos_kassaregister_se.action_report_pos_report_z
+msgid "'Z-dagrapport %s %s' % (object.unit_id.name, object.sequence)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<em class=\"text-muted\">(svensk normaltid)</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "<em>(tjänst)</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+msgid ""
+"<em>Avstämning under pågående försäljningsdag.\n"
+"                        Förbrukar inget löpnummer ur Z-serien.</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<em>Framställd enligt SKVFS 2021:17 7 kap. 3 §</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<em>Inga huvudgrupper</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<em>Ingen moms redovisad</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid ""
+"<em>Inklusive returkvitton med negativa belopp.\n"
+"                        Exklusive dricks och växel.</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<em>Utan hänsyn till returer (7 kap. 3 §).</em>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "<span>Kontrollenhet: </span>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "<span>Kontrollkod: </span>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Antal kassakvitton</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Antal lådöppningar</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Antal returkvitton</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Dricks</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Framställningstid</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Företag</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Försäljning inkl. moms</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Försäljningsdag</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Kassabeteckning</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Löpnummer (Z-serie)</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Oavslutade försäljningar</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Organisationsnummer</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Växelkassa vid stängning</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "<strong>Växelkassa vid öppning</strong>"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.constraint,message:pos_kassaregister_se.constraint_pos_registration_unit_config_uniq
+msgid "A POS configuration can only have one registration unit."
+msgstr "En kassakonfiguration kan bara ha en registreringsenhet."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order.py:0
+msgid ""
+"A completed sale cannot be modified (6 kap. 1 § SKVFS 2021:17). Blocked "
+"fields: %(fields)s"
+msgstr "En slutförd försäljning kan inte ändras (6 kap. 1 § SKVFS 2021:17). Spärrade fält: %(fields)s"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid ""
+"A registration unit must be linked to a POS configuration (4 kap. 2 § SKVFS "
+"2021:17)."
+msgstr "En registreringsenhet måste vara kopplad till en kassakonfiguration (4 kap. 2 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__street
+msgid "Adress"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__amount
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__qty
+msgid "Antal"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_report_z__receipt_count
+msgid ""
+"Antal framställda kassakvitton. Returkvitto räknas inte som kassakvitto. 0 "
+"om ingen försäljning registrerats."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__receipt_count
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__receipt_count
+msgid "Antal kassakvitton"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__copy_count
+msgid "Antal kopior"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__copy_count
+msgid ""
+"Antal kopior som framställts av detta kvitto. Högst en kopia tillåts (7 kap."
+" 2 §)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__drawer_open_count
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__drawer_open_count
+msgid "Antal lådöppningar"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__open_order_count
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__open_order_count
+msgid "Antal oavslutade försäljningar"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__return_count
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__return_count
+msgid "Antal returkvitton"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_search
+msgid "Archived"
+msgstr "Arkiverad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__andraregistreradartikel
+msgid "Article changed before completion"
+msgstr "Artikel ändrad före slutförande"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__raderaregistreradartikel
+msgid "Article deleted before completion"
+msgstr "Artikel raderad före slutförande"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__parkeraregistreradartikel
+msgid "Article parked"
+msgstr "Artikel parkerad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__registreraartikel
+msgid "Article registered"
+msgstr "Artikel registrerad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__product_id
+msgid "Artikel"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order_line.py:0
+msgid ""
+"Artikelns benämning får inte bytas mot fritext i kassaläget. Benämningen ska"
+" vara artikelns förprogrammerade text: %(name)s (6 kap. 4 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order_line.py:0
+msgid ""
+"Artikelns benämning kan inte ändras efter att försäljningen registrerats (6 "
+"kap. 4 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_journal_export_wizard_form
+msgid "Avbryt"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__amount
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__amount
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__amount
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Belopp"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__amount_total_sek
+msgid "Belopp i SEK"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__price_subtotal_incl
+msgid "Belopp inkl. moms"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__name
+msgid "Benämning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Betalning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__name
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_x_line__line_type__payment
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_z_line__line_type__payment
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Betalningsmedel"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__payment_line_ids
+msgid "Betalningsrader"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_entry.py:0
+msgid ""
+"Cannot write to the journal memory: no registration unit found. Configure a "
+"cash register designation for this POS configuration first."
+msgstr "Kan inte skriva till journalminnet: ingen registreringsenhet hittades. Ange kassabeteckning för denna kassakonfiguration först."
+
+#. module: pos_kassaregister_se
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_kassaregister_root
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_form
+msgid "Cash Register"
+msgstr "Kassaregister"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_config__registration_unit_ready
+msgid "Cash Register Configured"
+msgstr "Kassaregister konfigurerat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__name
+msgid "Cash Register Designation"
+msgstr "Kassabeteckning"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_journal_entry
+msgid "Cash Register Journal Memory Entry"
+msgstr "Post i kassaregistrets journalminne"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_registration_unit
+msgid "Cash Register Registration Unit"
+msgstr "Kassaregistrets registreringsenhet"
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.pos_registration_unit_action
+msgid "Cash Registers"
+msgstr "Kassaregister"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__oppnakassaladavidnollforsaljning
+msgid "Cash drawer opened without sale"
+msgstr "Kassalåda öppnad vid nollförsäljning"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__forandravaxelkassa
+msgid "Cash float changed"
+msgstr "Växelkassa ändrad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__kassakvitto
+msgid "Cash receipt issued"
+msgstr "Kassakvitto utfärdat"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Cash register"
+msgstr "Kassaregister"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__omstartavkassaregister
+msgid "Cash register restarted"
+msgstr "Kassaregister omstartat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__startavkassaregister
+msgid "Cash register started"
+msgstr "Kassaregister startat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stoppavkassaregister
+msgid "Cash register stopped"
+msgstr "Kassaregister stoppat"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Chain intact"
+msgstr "Kedjan är intakt"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__anvandaclear
+msgid "Clear function used"
+msgstr "Clear-funktion använd"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stallaomklockan
+msgid "Clock adjusted"
+msgstr "Klockan justerad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__company_id
+msgid "Company"
+msgstr "Företag"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.pos_registration_unit_action
+msgid "Configure a cash register"
+msgstr "Konfigurera ett kassaregister"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid "Context"
+msgstr "Kontext"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__control_unit_serial
+msgid "Control Unit Serial"
+msgstr "Kontrollenhetens tillverkningsnummer"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__create_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__create_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__currency_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_report_z__sales_date
+msgid "Datum enligt svensk normaltid, justerad för sommartid."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_report_z__produced_at
+msgid ""
+"Datum och klockslag då rapporten togs fram, enligt svensk normaltid justerad"
+" för sommartid."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+msgid "Day"
+msgstr "Dag"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__name
+msgid ""
+"Designation printed on every receipt (fält e) and in the Z report. Must be "
+"unique within the company."
+msgstr "Beteckning som trycks på varje kvitto (fält e) och i Z-dagrapporten. Måste vara unik inom företaget."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid "Det finns inget kassakvitto att kopiera för denna försäljning."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__display_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+msgid "Drawer openings"
+msgstr "Lådöppningar"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__tip_total
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__tip_total
+msgid "Dricks"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_report_z__tip_total
+msgid ""
+"Dricks redovisas under egen rubrik och ingår inte i försäljningssumman per "
+"betalningsmedel (7 kap. 3 §)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.pos_registration_unit_action
+msgid ""
+"Each POS configuration needs a registration unit with a cash\n"
+"                register designation, a model designation containing \"SE\" and\n"
+"                a serial number (4 kap. 2 § and 6 § SKVFS 2021:17)."
+msgstr "Varje kassakonfiguration behöver en registreringsenhet med kassabeteckning, en modellbeteckning som innehåller \"SE\" och ett serienummer (4 kap. 2 § och 6 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__is_electronic
+msgid "Elektroniskt kassakvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid ""
+"En Z-dagrapport kan inte raderas. Den ska bevaras i sju år (7 kap. BFL)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid ""
+"En Z-dagrapport kan inte ändras efter att den tagits fram (7 kap. 3 § SKVFS "
+"2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.action_pos_report_z
+msgid "En Z-dagrapport skapas automatiskt när en kassasession stängs."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_export_wizard__unit_ids
+msgid ""
+"En eller flera registreringsenheter. Varje post bär den kassabeteckning den "
+"registrerades under."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order.py:0
+msgid ""
+"En rad i en registrerad försäljning kan inte raderas. Kassaregistret måste "
+"bevara samtliga transaktioner (6 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order.py:0
+msgid ""
+"En rad i en registrerad försäljning kan inte ändras. Kassaregistret måste "
+"bevara samtliga transaktioner (6 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order.py:0
+msgid ""
+"En registrerad försäljning kan inte raderas. Kassaregistret måste bevara "
+"samtliga transaktioner (6 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid ""
+"Endast en kopia av ett kassakvitto får framställas (7 kap. 2 § SKVFS "
+"2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_order.py:0
+msgid ""
+"Endast en kopia av ett kassakvitto får framställas. Kvittot har redan "
+"skrivits ut två gånger (6 kap. 3 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.pos_journal_entry_action
+msgid ""
+"Entries appear here as soon as a POS session is opened on a\n"
+"                configured cash register."
+msgstr "Posterna visas här så snart en kassasession öppnas på ett konfigurerat kassaregister."
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid "Entry"
+msgstr "Post"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__entry_hash
+msgid "Entry Hash"
+msgstr "Posthash"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid "Ett framställt kassakvitto kan inte ändras (7 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid "Ett kassakvitto kan inte raderas. Det ska bevaras i sju år."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.action_pos_receipt
+msgid "Ett kvitto skapas automatiskt när en försäljning registreras."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__event_type
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+msgid "Event Type"
+msgstr "Händelsetyp"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_entry__payload
+msgid "Event specific data as JSON."
+msgstr "Händelsespecifik data som JSON."
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_journal_export
+msgid "Export av journalminne enligt SKVFS 2021:16"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_journal_export_wizard_form
+msgid ""
+"Exporten följer SKVFS 2021:16 och valideras mot\n"
+"                    Skatteverkets schema innan filen skapas. En fil som inte\n"
+"                    validerar levereras aldrig."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+msgid "Exporten kunde inte valideras: %(error)s"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+msgid ""
+"Exporten validerar inte mot Skatteverkets schema och får inte levereras: "
+"%(problems)s"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_journal_export_wizard_form
+msgid "Exportera"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.action_pos_journal_export_wizard
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_journal_export
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_journal_export_wizard_form
+msgid "Exportera journalminne"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_journal_export_wizard
+msgid "Exportera journalminne enligt SKVFS 2021:16"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__file_data
+msgid "Fil"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__file_name
+msgid "Filnamn"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__produced_at
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__produced_at
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__produced_at
+msgid "Framställningstid"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__date_from
+msgid "Från och med"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__company_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__company_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__company_id
+msgid "Företag"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+msgid ""
+"Företagets organisationsnummer saknas. Det krävs i exporten (SKVFS 2021:16 5"
+" kap.) — ange det på företaget först."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__company_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__company_name
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__company_name
+msgid "Företagsnamn"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Företagsuppgifter"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__order_id
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Försäljning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__sales_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__sales_date
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_search
+msgid "Försäljningsdag"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid ""
+"Försäljningsstället saknar adress. Ett kassakvitto måste ange den adress där"
+" försäljningen sker (7 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_config__sales_street
+msgid "Försäljningsställets adress"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_config__sales_street
+msgid ""
+"Gatunamn och nummer för den fysiska plats där försäljningen sker. Anges på "
+"kassakvittot (7 kap. 1 § b SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_search
+msgid "Group By"
+msgstr "Gruppera efter"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_search
+msgid "Gruppera efter"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_entry__previous_hash
+msgid ""
+"Hash of the preceding entry on the same unit. Empty for the first entry."
+msgstr "Hash för föregående post på samma enhet. Tom för den första posten."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_x_line__line_type__group
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_z_line__line_type__group
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "Huvudgrupp"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Huvudgrupper"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_session__is_training
+msgid ""
+"I övningsläge registreras samtliga transaktioner som övningskvitton. "
+"Beloppen hålls åtskilda från skarp försäljning och ingår inte i "
+"Z-dagrapporten (4 kap. 11 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_search
+msgid "Idag"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_form
+msgid "Identification"
+msgstr "Identifiering"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.action_pos_report_z
+msgid "Inga Z-dagrapporter ännu"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.action_pos_receipt
+msgid "Inga kvitton ännu"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid "Integrity"
+msgstr "Integritet"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__journal_entry_count
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__journal_entry_ids
+msgid "Journal Entries"
+msgstr "Journalposter"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid "Journal Entry"
+msgstr "Journalpost"
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.pos_journal_entry_action
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_journal_entry
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_list
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_form
+msgid "Journal Memory"
+msgstr "Journalminne"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Journal Memory — %(unit)s"
+msgstr "Journalminne — %(unit)s"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__sequence_id
+msgid "Journal Sequence"
+msgstr "Journalserie"
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_entry.py:0
+msgid ""
+"Journal memory entries cannot be deleted. They must be retained for seven "
+"years per BFL 7 kap."
+msgstr "Poster i journalminnet kan inte raderas. De ska bevaras i sju år enligt 7 kap. BFL."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_entry.py:0
+msgid ""
+"Journal memory entries cannot be modified. The journal memory is append-only"
+" per 4 kap. 10 § SKVFS 2021:17."
+msgstr "Poster i journalminnet kan inte ändras. Journalminnet är append-only enligt 4 kap. 10 § SKVFS 2021:17."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Journal memory: %(unit)s"
+msgstr "Journalminne: %(unit)s"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__register_name
+msgid "Kassabeteckning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid ""
+"Kassakonfigurationen %(config)s saknar registreringsenhet. En Z-dagrapport "
+"kan inte tas fram."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid "Kassakonfigurationen saknar registreringsenhet."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,name:pos_kassaregister_se.action_report_pos_receipt
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_receipt__kind__sale
+msgid "Kassakvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_receipt
+msgid "Kassakvitto (SKVFS 2021:17 7 kap. 1 §)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_receipt_payment_line
+msgid "Kassakvitto betalningsrad"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_receipt_tax_line
+msgid "Kassakvitto momsrad"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_receipt_line
+msgid "Kassakvitto rad"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Kassakvitto: %(unit)s"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Kassalåda"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__session_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__session_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__session_id
+msgid "Kassasession"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_export_wizard__state__done
+msgid "Klar"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__control_code
+msgid ""
+"Kod returnerad av kontrollenheten eller kontrollsystemet när kvittodata "
+"signerades."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_session__cash_float_start
+msgid "Kontantbelopp i kassalådan när sessionen öppnades."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Kontrollenhet"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid ""
+"Kontrollenheten svarade inte. Kvittot framställs inte och försäljningen "
+"registreras inte som genomförd (7 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__control_unit_serial
+msgid "Kontrollenhetens tillverkningsnummer"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__control_code
+msgid "Kontrollkod"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_receipt__kind__copy
+msgid "Kopia"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__copy_of_id
+msgid "Kopia av"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "Kopia av kvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Kvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.action_pos_receipt
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_order__receipt_ids
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_receipt
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_order_form_kassaregister
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_list
+msgid "Kvitton"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__kind
+msgid "Kvittotyp"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__write_uid
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__write_date
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__inloggningikassaregister
+msgid "Logged in"
+msgstr "Inloggad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__utloggningurkassaregister
+msgid "Logged out"
+msgstr "Utloggad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__sequence
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__sequence
+msgid "Löpnummer"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_report_z__sequence
+msgid ""
+"Löpnummer ur en obruten stigande serie avsedd enbart för Z-dagrapporter (7 "
+"kap. 3 §)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__sequence
+msgid ""
+"Löpnummer ur en obruten stigande serie per registreringsenhet. Endast "
+"kassakvitton och returkvitton förbrukar ett nummer."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.constraint,message:pos_kassaregister_se.constraint_pos_receipt_unit_sequence_kind_uniq
+msgid "Löpnumret måste vara unikt per registreringsenhet och kvittotyp."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__control_unit_serial
+msgid ""
+"Manufacturing number of the certified control unit (kontrollenhet) or "
+"control system (kontrollsystem), depending on which is connected. The number"
+" is exactly 17 characters in the SKVFS 2021:16 export schema."
+msgstr "Tillverkningsnummer för den certifierade kontrollenheten eller kontrollsystemet, beroende på vilket som är anslutet. Numret är exakt 17 tecken i exportschenat för SKVFS 2021:16."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__serial_number
+msgid "Manufacturing number of the registration unit (fält l on the receipt)."
+msgstr "Tillverkningsnummer för registreringsenheten (fält l på kvittot)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__model_designation
+msgid "Model Designation"
+msgstr "Modellbeteckning"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__model_designation
+msgid ""
+"Model designation of the cash register. Must contain 'SE' (4 kap. 6 § SKVFS "
+"2021:17)."
+msgstr "Kassaregistrets modellbeteckning. Måste innehålla 'SE' (4 kap. 6 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__amount_tax
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__amount
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Moms"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "Moms i kronor"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_x_line__line_type__tax
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_z_line__line_type__tax
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Momsfördelning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__tax_line_ids
+msgid "Momsrader"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.actions.act_window,help:pos_kassaregister_se.pos_journal_entry_action
+msgid "No journal memory entries yet"
+msgstr "Inga journalposter ännu"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stallaomtillnormallage
+msgid "Normal mode activated"
+msgstr "Normalläge aktiverat"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Oavslutade försäljningar"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__open_order_amount
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__open_order_amount
+msgid "Oavslutade försäljningars belopp"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__occurred_at
+msgid "Occurred At"
+msgstr "Tidpunkt"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__amount_total_sek
+msgid ""
+"Om försäljningen sker i annan valuta anges beloppet även i svenska kronor (7"
+" kap. 1 §)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "Org.nr:"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__company_vat
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__company_vat
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__company_vat
+msgid "Organisationsnummer"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_config__sales_city
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__city
+msgid "Ort"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_config__sales_city
+msgid "Ortsnamn för försäljningsstället (7 kap. 1 § b)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__ovrigrapport
+msgid "Other report issued"
+msgstr "Övrig rapport utfärdad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__config_id
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_search
+msgid "POS Configuration"
+msgstr "Kassakonfiguration"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__order_id
+msgid "POS Order"
+msgstr "Kassaorder"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__session_id
+msgid "POS Session"
+msgstr "Kassasession"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__andraparkeradartikel
+msgid "Parked article changed"
+msgstr "Parkerad artikel ändrad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__raderaparkeradartikel
+msgid "Parked article deleted"
+msgstr "Parkerad artikel raderad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__flyttaparkeradartikel
+msgid "Parked article moved"
+msgstr "Parkerad artikel flyttad"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stangaparkering
+msgid "Parking closed"
+msgstr "Parkering stängd"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__oppnaparkering
+msgid "Parking resumed"
+msgstr "Parkering återupptagen"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__payload
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid "Payload"
+msgstr "Innehåll"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Kassakonfiguration"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Kassaorderrader"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassaorder"
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Kassasession"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_config__sales_zip
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__zip
+msgid "Postnummer"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__previous_hash
+msgid "Previous Hash"
+msgstr "Föregående hash"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stallaprisforfragan
+msgid "Price inquiry"
+msgstr "Prisförfrågan"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__proformakvitto
+msgid "Pro forma receipt issued"
+msgstr "Proformakvitto utfärdat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_receipt__kind__proforma
+msgid "Pro forma-kvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__program_version
+msgid "Programversion"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__program_version
+msgid ""
+"Programversionen som var i drift när kvittot framställdes (4 kap. 3 § SKVFS "
+"2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__discount
+msgid "Rabatt (%)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__line_ids
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__line_ids
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__line_ids
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+msgid "Rader"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Rapport"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid ""
+"Rapporten är registrerad i kassaregistrets journalminne och\n"
+"                    kan tas fram igen utan att skapas på nytt."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__receipt_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_payment_line__receipt_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__receipt_id
+msgid "Receipt"
+msgstr "Kvitto"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__receipt_sequence_id
+msgid "Receipt Sequence"
+msgstr "Kvittoserie"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__kopiaavkassakvitto
+msgid "Receipt copy issued"
+msgstr "Kopiakvitto utfärdat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__verifieringavkvittodatamellankontrollprogramochkontrollserver
+msgid "Receipt data verification"
+msgstr "Verifiering av kvittodata"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_config__registration_unit_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__unit_id
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_form
+msgid "Registration Unit"
+msgstr "Registreringsenhet"
+
+#. module: pos_kassaregister_se
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_registration_unit
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_list
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_registration_unit_view_search
+msgid "Registration Units"
+msgstr "Registreringsenheter"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__unit_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__unit_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__unit_id
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_search
+msgid "Registreringsenhet"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_receipt.py:0
+msgid ""
+"Registreringsenheten %(unit)s saknar kontrollenhet. Ett kassakvitto kan inte"
+" framställas utan signerad kontrollkod (7 kap. 1 § SKVFS 2021:17)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+msgid ""
+"Registreringsenheten %(unit)s saknar tillverkningsnummer för "
+"kontrollenheten. Det krävs i exporten (SKVFS 2021:16 5 kap.)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__unit_ids
+msgid "Registreringsenheter"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__report_id
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__report_id
+msgid "Report"
+msgstr "Rapport"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_receipt__kind__return
+msgid "Returkvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__returkvitto
+msgid "Return receipt issued"
+msgstr "Returkvitto utfärdat"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "Räkenskaper"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_entry__entry_hash
+msgid "SHA-256 over previous_hash and this entry's fields."
+msgstr "SHA-256 över previous_hash och postens egna fält."
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+msgid "Sales"
+msgstr "Försäljning"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__copy_of_id
+msgid ""
+"Satt när denna post är en kopia — kopian bär det ursprungliga kvittots "
+"löpnummer."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__sequence
+msgid "Sequence Number"
+msgstr "Löpnummer"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__serial_number
+msgid "Serial Number"
+msgstr "Serienummer"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "Skattesats"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_tax_line__rate
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__rate
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__rate
+msgid "Skattesats (%)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Skriv ut"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_order_form_kassaregister
+msgid "Skriv ut kvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+#: code:addons/pos_kassaregister_se/wizard/pos_journal_export_wizard.py:0
+msgid "Startdatum måste vara före slutdatum."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__state
+msgid "State"
+msgstr "Status"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__statuskodfrankontrollprogrammet
+msgid "Status code from control program"
+msgstr "Statuskod från kontrollprogrammet"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_entry__occurred_at
+msgid ""
+"Stored in UTC; rendered in local Swedish time on receipts and in the XML "
+"export."
+msgstr "Lagras i UTC; visas i svensk lokal tid på kvitton och i XML-exporten."
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Summa"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "Summa moms"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__produced_at
+msgid "Svensk normaltid justerad för sommartid."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "TOTALT"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__config_id
+msgid "The POS configuration this registration unit belongs to."
+msgstr "Kassakonfigurationen som denna registreringsenhet tillhör."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.constraint,message:pos_kassaregister_se.constraint_pos_registration_unit_name_company_uniq
+msgid "The cash register designation must be unique within the company."
+msgstr "Kassabeteckningen måste vara unik inom företaget."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_config.py:0
+msgid ""
+"The cash register is not configured for '%(config)s'. Set the cash register "
+"designation, model designation (must contain 'SE') and serial number before "
+"opening a session (4 kap. 2 § SKVFS 2021:17)."
+msgstr "Kassaregistret är inte konfigurerat för '%(config)s'. Ange kassabeteckning, modellbeteckning (måste innehålla 'SE') och serienummer innan en session öppnas (4 kap. 2 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_config__registration_unit_id
+msgid ""
+"The cash register registration unit backing this POS configuration. Required"
+" before a session can be opened."
+msgstr "Kassaregistrets registreringsenhet som ligger bakom denna kassakonfiguration. Krävs innan en session kan öppnas."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "The journal memory hash chain for %(unit)s verifies."
+msgstr "Journalminnets hashkedja för %(unit)s verifierar."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid ""
+"The journal memory hash chain is broken for %(unit)s:\n"
+"%(details)s"
+msgstr "Journalminnets hashkedja är bruten för %(unit)s:\n%(details)s"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_form
+msgid ""
+"The journal memory is append-only. Entries cannot be\n"
+"                        changed or deleted (4 kap. 10 § SKVFS 2021:17)."
+msgstr "Journalminnet är append-only. Poster kan inte ändras eller raderas (4 kap. 10 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid ""
+"The model designation must contain 'SE' (4 kap. 6 § SKVFS 2021:17). Got: "
+"%(value)s"
+msgstr "Modellbeteckningen måste innehålla 'SE' (4 kap. 6 § SKVFS 2021:17). Fick: %(value)s"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.constraint,message:pos_kassaregister_se.constraint_pos_journal_entry_unit_sequence_uniq
+msgid "The sequence number must be unique per registration unit."
+msgstr "Löpnumret måste vara unikt per registreringsenhet."
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_config_view_form_kassaregister
+msgid ""
+"This POS configuration has no complete cash register\n"
+"                    registration unit. A session cannot be opened until the\n"
+"                    cash register designation, model designation (must contain\n"
+"                    \"SE\") and serial number are set\n"
+"                    (4 kap. 2 § and 6 § SKVFS 2021:17)."
+msgstr "Denna kassakonfiguration saknar en komplett registreringsenhet. En session kan inte öppnas förrän kassabeteckning, modellbeteckning (måste innehålla \"SE\") och serienummer är angivna (4 kap. 2 § och 6 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_export_wizard__date_to
+msgid "Till och med"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid ""
+"Tillverkningsnumret för kontrollenheten måste vara exakt 17 tecken (SKVFS "
+"2021:16 5 kap.). \"%(serial)s\" är %(length)s tecken."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__is_service
+msgid "Tjänst"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_search
+msgid "Today"
+msgstr "Idag"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.pos_journal_entry_view_list
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_receipt_list
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_list
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_list
+msgid "Total"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__total_sales
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__total_sales
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "Total försäljningssumma"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__amount_total
+msgid "Totalt att betala"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__stallaomtillovningslage
+msgid "Training mode activated"
+msgstr "Övningsläge aktiverat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__ovningskvitto
+msgid "Training receipt issued"
+msgstr "Övningskvitto utfärdat"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x_line__line_type
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z_line__line_type
+msgid "Typ"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_journal_entry__sequence
+msgid ""
+"Unbroken ascending series per registration unit (4 kap. 2 § SKVFS 2021:17)."
+msgstr "Obruten stigande serie per registreringsenhet (4 kap. 2 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__sequence_id
+msgid ""
+"Unbroken sequence for journal memory entries on this unit (4 kap. 2 § SKVFS "
+"2021:17)."
+msgstr "Obruten serie för journalminnets poster på denna enhet (4 kap. 2 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__z_sequence_id
+msgid ""
+"Unbroken sequence reserved for Z-dagrapporter only, separate from the "
+"receipt series (7 kap. 3 § SKVFS 2021:17)."
+msgstr "Obruten serie reserverad enbart för Z-dagrapporter, skild från kvittoserien (7 kap. 3 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_registration_unit__receipt_sequence_id
+msgid ""
+"Unbroken series for kassakvitton and returkvitton on this unit. Only those "
+"two kinds consume a number — copies, training and pro forma receipts do not "
+"(7 kap. 1 § SKVFS 2021:17)."
+msgstr "Obruten serie för kassakvitton och returkvitton på denna enhet. Endast dessa två typer förbrukar ett nummer — kopior, övningskvitton och proformakvitton gör det inte (7 kap. 1 § SKVFS 2021:17)."
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_journal_entry__user_id
+msgid "User"
+msgstr "Användare"
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_export_wizard__state__draft
+msgid "Utkast"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_journal_export.py:0
+msgid "Välj minst en registreringsenhet att exportera."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_session__cash_float_start
+msgid "Växelkassa vid start"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__cash_register_balance_end
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__cash_register_balance_end
+msgid "Växelkassa vid stängning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_x__cash_register_balance_start
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_report_z__cash_register_balance_start
+msgid "Växelkassa vid öppning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__xdagrapport
+msgid "X report issued"
+msgstr "X-dagrapport utfärdad"
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,name:pos_kassaregister_se.action_report_pos_report_x
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_x_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_form
+msgid "X-dagrapport"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_report_x
+msgid "X-dagrapport (SKVFS 2021:17 7 kap.)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_report_x_line
+msgid "X-dagrapport rad"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.action_pos_report_x
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_report_x
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_x_list
+msgid "X-dagrapporter"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_journal_entry__event_type__zdagrapport
+msgid "Z report issued"
+msgstr "Z-dagrapport utfärdad"
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.report,name:pos_kassaregister_se.action_report_pos_report_z
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_form
+msgid "Z-dagrapport"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_report_z
+msgid "Z-dagrapport (SKVFS 2021:17 7 kap. 3 §)"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model,name:pos_kassaregister_se.model_pos_report_z_line
+msgid "Z-dagrapport rad"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_registration_unit.py:0
+msgid "Z-dagrapport: %(unit)s"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.constraint,message:pos_kassaregister_se.constraint_pos_report_z_unit_sequence_uniq
+msgid "Z-dagrapportens löpnummer måste vara unikt per registreringsenhet."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.actions.act_window,name:pos_kassaregister_se.action_pos_report_z
+#: model:ir.ui.menu,name:pos_kassaregister_se.menu_pos_report_z
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.view_pos_report_z_list
+msgid "Z-dagrapporter"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_registration_unit__z_sequence_id
+msgid "Z-report Sequence"
+msgstr "Z-dagrapportserie"
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "ej kvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "elektroniskt kassakvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "kopia"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_report_z_document
+msgid "st,"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "varav SEK"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt_line__price_unit
+msgid "À-pris"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__is_copy
+msgid "Är kopia"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_receipt__is_training
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_receipt__kind__training
+msgid "Övningskvitto"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,help:pos_kassaregister_se.field_pos_receipt__is_training
+msgid ""
+"Övningskvitton hålls åtskilda från skarp försäljning och ingår inte i "
+"Z-dagrapportens totala försäljningssumma (4 kap. 11 §)."
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields,field_description:pos_kassaregister_se.field_pos_session__is_training
+msgid "Övningsläge"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_x_line__line_type__reduction
+#: model:ir.model.fields.selection,name:pos_kassaregister_se.selection__pos_report_z_line__line_type__reduction
+msgid "Övrig minskning"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#. odoo-python
+#: code:addons/pos_kassaregister_se/models/pos_report.py:0
+msgid "Övrigt"
+msgstr ""
+
+#. module: pos_kassaregister_se
+#: model_terms:ir.ui.view,arch_db:pos_kassaregister_se.report_pos_receipt_document
+msgid "övning (ovning)"
+msgstr ""
